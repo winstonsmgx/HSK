@@ -1,0 +1,3236 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phòng thi HSK6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f7f3; --surface:#ffffff; --ink:#18232d; --ink-2:#506172; --line:#d3ded7; --grid:#b5ccc0;
+  --jade:#1a6a56; --jade-hover:#145444; --on-jade:#ffffff; --jade-soft:#e0eee7;
+  --red:#ad3d27; --red-soft:#f8e4de; --ochre:#9c7210; --ochre-soft:#f6ecd2;
+  --ui:"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --han:"Noto Serif SC","Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#11181b; --surface:#172126; --ink:#e3ebe7; --ink-2:#9db0a7; --line:#28372f; --grid:#2e463d;
+    --jade:#5cb399; --jade-hover:#79c6ae; --on-jade:#0b1814; --jade-soft:#1a2f28;
+    --red:#e58069; --red-soft:#3b231d; --ochre:#d8ad4a; --ochre-soft:#33291a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11181b; --surface:#172126; --ink:#e3ebe7; --ink-2:#9db0a7; --line:#28372f; --grid:#2e463d;
+  --jade:#5cb399; --jade-hover:#79c6ae; --on-jade:#0b1814; --jade-soft:#1a2f28;
+  --red:#e58069; --red-soft:#3b231d; --ochre:#d8ad4a; --ochre-soft:#33291a;
+  color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px);-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.han{font-family:var(--han)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.2;margin:0}
+p{margin:0}
+img,svg{max-width:100%}
+
+.sfx-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer;flex:none}
+.sfx-btn:hover{color:var(--ink);border-color:var(--jade)}
+.sfx-btn[aria-pressed="false"]{opacity:.55}
+.sfx-btn svg{width:18px;height:18px}
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand .cell{width:34px;height:34px;font-size:22px}
+.navlinks{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink-2);font-weight:500;white-space:nowrap;font-size:15px}
+.navlinks a[aria-current="page"]{color:var(--ink);background:var(--jade-soft)}
+.navlinks a:hover{color:var(--ink)}
+.badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;line-height:20px;text-align:center;font-weight:600}
+
+/* grid cell motif (田字格) */
+.cell{position:relative;display:inline-grid;place-items:center;border:1.5px solid var(--jade);font-family:var(--han);font-weight:900;color:var(--ink);background:
+  linear-gradient(var(--grid),var(--grid)) center/100% 1px no-repeat,
+  linear-gradient(var(--grid),var(--grid)) center/1px 100% no-repeat}
+.cell::before,.cell::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .5px),var(--grid) calc(50% - .5px),var(--grid) calc(50% + .5px),transparent calc(50% + .5px));opacity:.7;pointer-events:none}
+.cell::after{transform:scaleX(-1)}
+.cell span{position:relative;z-index:1;line-height:1}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid transparent;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;line-height:1.2;transition:background .15s,border-color .15s}
+.btn.primary{background:var(--jade);color:var(--on-jade)}
+.btn.primary:hover{background:var(--jade-hover)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--jade)}
+.btn.quiet{background:transparent;color:var(--ink-2);padding:10px 12px}
+.btn.quiet:hover{color:var(--ink)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.danger{color:var(--red)}
+
+/* hero */
+.hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,56px);font-weight:700;letter-spacing:-.02em;max-width:14ch}
+.hero .lead{margin-top:20px;font-size:18px;color:var(--ink-2);max-width:52ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-cells{display:flex;justify-content:flex-end;gap:0}
+.hero-cells .cell{width:clamp(130px,19vw,230px);height:clamp(130px,19vw,230px);font-size:clamp(96px,14vw,170px);border-width:2px}
+.hero-cells .cell + .cell{border-left:none}
+.hero-cells .cell span{animation:ink 1.1s ease-out both}
+.hero-cells .cell:nth-child(2) span{animation-delay:.35s}
+@keyframes ink{from{opacity:0;filter:blur(6px);transform:scale(1.06)}to{opacity:1;filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero-cells .cell span{animation:none}}
+.hero-caption{margin-top:14px;text-align:right;color:var(--ink-2);font-size:14px}
+
+/* sections */
+.sec{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec h2{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.01em}
+.sec .intro{margin-top:10px;color:var(--ink-2);max-width:62ch}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+
+.table-wrap{overflow-x:auto}
+table.struct{width:100%;border-collapse:collapse;min-width:620px}
+table.struct th,table.struct td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.struct thead th{font-size:14px;color:var(--ink-2);font-weight:600}
+table.struct td.secname{font-weight:700;white-space:nowrap}
+table.struct td.secname .han{display:block;font-size:24px;font-weight:600}
+table.struct2{width:100%;border-collapse:collapse}
+table.struct2 thead th{font-size:13px;color:var(--ink-2);font-weight:600;text-align:left;padding:0 12px 10px 0;border-bottom:2px solid var(--ink)}
+table.struct2 thead th.num{text-align:right;padding-right:0}
+.sec-row th{text-align:left;padding:28px 0 12px;border-bottom:1px solid var(--ink);font-weight:400}
+table.struct2 tbody:first-of-type .sec-row th{padding-top:20px}
+.sec-title{display:flex;align-items:baseline;gap:10px 12px;flex-wrap:wrap}
+.sec-title .han{font-size:28px;font-weight:600;line-height:1}
+.sec-title .vn{font-size:20px;font-weight:700}
+.sec-facts{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.sec-facts span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--jade-soft);color:var(--jade);white-space:nowrap}
+.sec-note{display:block;margin-top:6px;font-size:14px;color:var(--ink-2)}
+table.struct2 td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.struct2 td.pn{width:44px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+table.struct2 td .zh{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
+table.struct2 td.num{text-align:right;font-weight:700;font-size:18px;width:80px;font-variant-numeric:tabular-nums;padding-right:0}
+table.struct2 tfoot td{padding:18px 12px 0 0;border:0;font-weight:700}
+table.struct2 tfoot td.num{padding-right:0;font-size:22px}
+@media (max-width:640px){.sec-facts{margin-left:0;width:100%}.sec-title .han{font-size:24px}table.struct2 td.pn{width:30px}table.struct2 td.num{width:52px;font-size:16px}table.struct2 thead th{font-size:12px}}
+.muted{color:var(--ink-2)}
+.small{font-size:14px}
+.note{margin-top:16px;color:var(--ink-2);font-size:15px}
+
+.mode-switch{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;padding:4px;background:var(--surface)}
+.mode-switch button{border:0;background:transparent;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink-2)}
+.mode-switch button[aria-pressed="true"]{background:var(--jade);color:var(--on-jade)}
+
+.test-list{border-top:2px solid var(--ink)}
+.test-row{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.test-row h3{font-size:22px}
+.test-row p{color:var(--ink-2);margin-top:4px;font-size:15px}
+.test-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+
+.parts{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;border-top:2px solid var(--ink)}
+.part-row{display:grid;grid-template-columns:1fr 140px auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.part-row h3{font-size:17px;font-weight:600}
+.part-row .han{font-size:14px;color:var(--ink-2);font-weight:400}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--jade);border-radius:4px}
+.bar.low i{background:var(--red)}
+.bar.mid i{background:var(--ochre)}
+.acc{font-size:13px;color:var(--ink-2);margin-top:4px}
+.weak-callout{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:20px 24px;margin-bottom:24px;background:var(--jade-soft);border-radius:var(--r-lg)}
+.weak-callout strong{font-size:18px}
+
+.resume{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 22px;margin-top:28px;border:1.5px solid var(--ochre);background:var(--ochre-soft);border-radius:var(--r-lg)}
+
+footer{padding:40px 0 56px;color:var(--ink-2);font-size:14px}
+
+/* page views */
+.page{padding:48px 0 72px}
+.page h1{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.01em}
+.page .intro{margin-top:10px;color:var(--ink-2);max-width:64ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:32px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.stat{padding:18px 16px 18px 0}
+.stat b{display:block;font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.stat span{color:var(--ink-2);font-size:14px}
+.panel{margin-top:40px}
+.panel h2{font-size:22px;margin-bottom:16px}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--ui);font-size:12px;fill:var(--ink-2)}
+.hist{border-top:1px solid var(--line)}
+.hist-row{display:grid;grid-template-columns:150px 1fr auto auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;background:var(--jade-soft);color:var(--jade)}
+.tag.ochre{background:var(--ochre-soft);color:var(--ochre)}
+.tag.red{background:var(--red-soft);color:var(--red)}
+.empty{padding:48px 0;text-align:left}
+.empty p{color:var(--ink-2);margin:8px 0 20px;max-width:52ch}
+
+textarea.json{width:100%;min-height:280px;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5}
+.errs{margin-top:12px;color:var(--red);font-size:14px}
+.errs li{margin:2px 0}
+
+/* exam */
+.exam{min-height:100vh;display:flex;flex-direction:column}
+.exam-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--surface);border-bottom:1px solid var(--line)}
+.exam-top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.exam-top .ttl{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exam-top .ttl .han{font-weight:600;margin-left:6px}
+.timer{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;padding:6px 12px;border-radius:8px;background:var(--jade-soft)}
+.timer.warn{background:var(--red-soft);color:var(--red)}
+.exam-body{flex:1}
+.exam-body .wrap{display:grid;grid-template-columns:1fr 260px;gap:32px;padding-top:28px;padding-bottom:110px}
+.qhead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.qnum{font-size:40px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.qpart{color:var(--ink-2);font-size:14px}
+.qpart .han{margin-left:6px}
+.qgrid{display:grid;gap:28px}
+.qgrid.split{grid-template-columns:1fr 1fr}
+.passage{font-family:var(--han);font-size:19px;line-height:1.95;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 24px;max-height:68vh;overflow:auto}
+.passage p + p{margin-top:.8em}
+.passage p{text-indent:2em}
+.blank{display:inline-block;padding:0 4px;border-bottom:2px solid var(--ink-2);font-family:var(--ui);font-size:15px;font-weight:600;text-indent:0}
+.blank.cur{background:var(--ochre-soft);border-color:var(--ochre);color:var(--ochre)}
+.stem{font-family:var(--han);font-size:20px;line-height:1.7;margin-bottom:16px}
+.stem.hidden-stem{font-family:var(--ui);font-size:15px;color:var(--ink-2)}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;font-family:var(--han);font-size:18px;line-height:1.6}
+.opt .k{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;border:1.5px solid var(--line);font-family:var(--ui);font-weight:700;font-size:14px}
+.opt:hover{border-color:var(--jade)}
+.opt.picked{border-color:var(--jade);background:var(--jade-soft)}
+.opt.picked .k{background:var(--jade);border-color:var(--jade);color:var(--on-jade)}
+.opt.right{border-color:var(--jade);background:var(--jade-soft)}
+.opt.right .k{background:var(--jade);border-color:var(--jade);color:var(--on-jade)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt.wrong .k{background:var(--red);border-color:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.explain{margin-top:16px;padding:14px 16px;border-left:3px solid var(--jade);background:var(--surface);border-radius:0 10px 10px 0;font-size:15px}
+.explain.bad{border-left-color:var(--red)}
+.explain b{display:block;margin-bottom:4px}
+.audio{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);margin-bottom:20px}
+.audio .play{width:52px;height:52px;border-radius:50%;padding:0;min-height:0}
+.audio .play svg{width:22px;height:22px}
+.audio .meta{font-size:14px;color:var(--ink-2)}
+.audio .meta b{display:block;color:var(--ink);font-size:15px}
+.wave{display:inline-flex;gap:3px;align-items:end;height:20px}
+.wave i{width:3px;background:var(--jade);border-radius:2px;animation:wave 1s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}
+@keyframes wave{0%,100%{height:5px}50%{height:20px}}
+@media (prefers-reduced-motion:reduce){.wave i{animation:none;height:12px}}
+details.tx{margin-top:12px;font-size:15px}
+details.tx summary{cursor:pointer;color:var(--jade);font-weight:600}
+.tx-body{margin-top:10px;font-family:var(--han);font-size:17px;line-height:1.85}
+.tx-body p{margin:4px 0}
+.tx-body .sp{font-family:var(--ui);font-weight:700;color:var(--ink-2);font-size:14px;margin-right:6px}
+
+.sheet{position:sticky;top:calc(env(safe-area-inset-top,0px) + 88px);align-self:start}
+.sheet h3{font-size:14px;color:var(--ink-2);font-weight:600;margin-bottom:10px}
+.sheet-grid{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--grid);border-left:1px solid var(--grid)}
+.sq{aspect-ratio:1;border:0;border-right:1px solid var(--grid);border-bottom:1px solid var(--grid);background:var(--surface);font-size:13px;font-weight:600;cursor:pointer;position:relative;color:var(--ink-2);padding:0}
+.sq.ans{background:var(--jade-soft);color:var(--jade)}
+.sq.ok{background:var(--jade);color:var(--on-jade)}
+.sq.bad{background:var(--red);color:#fff}
+.sq.cur{outline:2.5px solid var(--ink);outline-offset:-2.5px;z-index:1}
+.sq.mk::after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 10px 10px 0;border-color:transparent var(--ochre) transparent transparent}
+.legend{margin-top:12px;font-size:13px;color:var(--ink-2);display:grid;gap:4px}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px;border:1px solid var(--grid)}
+.sheet .btn{width:100%;margin-top:16px}
+
+.exam-foot{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.exam-foot .wrap{display:flex;gap:10px;align-items:center;height:72px}
+.exam-foot .sp{flex:1}
+.mark-on{color:var(--ochre)!important;border-color:var(--ochre)!important}
+
+/* writing */
+.w-instr{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);font-size:15px;margin-bottom:20px}
+.w-instr .han{display:block;font-size:16px;margin-bottom:6px}
+.w-read{font-family:var(--han);font-size:20px;line-height:2;max-width:42em}
+.w-read p{text-indent:2em;margin:0 0 .7em}
+.gaozhi{--cell:36px;--fs:20px;--ls:16px}
+@media (max-width:640px){.gaozhi{--cell:30px;--fs:17px;--ls:13px}}
+.gz-title{display:block;margin:0 auto 14px;width:min(100%,420px);text-align:center;font-family:var(--han);font-size:20px;padding:8px 12px;border:0;border-bottom:1.5px solid var(--grid);background:transparent}
+.gz-wrap{width:100%;display:flex;justify-content:center}
+.gz{box-sizing:content-box;display:block;padding:0 0 0 calc(var(--ls) / 2);border:1.5px solid var(--jade);border-radius:2px;resize:none;overflow:hidden;font-family:var(--han);font-size:var(--fs);letter-spacing:var(--ls);line-height:var(--cell);min-height:calc(var(--cell) * 10);background-color:var(--surface);
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:var(--cell) var(--cell);background-attachment:local;word-break:break-all}
+.gz:focus-visible{outline-offset:3px}
+.w-count{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:var(--ink-2)}
+.w-count b{color:var(--ink)}
+
+/* results */
+.score-row{display:grid;grid-template-columns:1.3fr repeat(3,1fr);margin:28px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.score-cell{padding:20px 16px 20px 0}
+.score-cell .big{font-size:48px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.score-cell .big small{font-size:18px;color:var(--ink-2);font-weight:500;letter-spacing:0}
+.score-cell .lbl{color:var(--ink-2);font-size:14px;margin-top:6px}
+.score-cell .lbl .han{margin-left:4px}
+.pass{margin-top:8px}
+table.acc-t{width:100%;border-collapse:collapse}
+table.acc-t td,table.acc-t th{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.acc-t th{font-size:13px;color:var(--ink-2);font-weight:600}
+table.acc-t td.barcell{width:34%}
+.ai{margin-top:12px;padding:22px 24px;border:1.5px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+.ai h3{font-size:18px;margin-bottom:10px}
+.crit{display:grid;grid-template-columns:200px 70px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:start}
+.crit:last-of-type{border-bottom:0}
+.fix{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fix .han{font-size:17px}
+.fix del{color:var(--red);text-decoration-thickness:1.5px}
+.fix ins{color:var(--jade);text-decoration:none;font-weight:600}
+.your-text{font-family:var(--han);font-size:17px;line-height:1.9;white-space:pre-wrap;margin-top:10px;padding:14px 16px;background:var(--paper);border-radius:10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters button[aria-pressed="true"]{border-color:var(--jade);background:var(--jade-soft)}
+.rv{padding:20px 0;border-bottom:1px solid var(--line)}
+.rv-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:14px;color:var(--ink-2)}
+.rv-head b{color:var(--ink);font-size:16px}
+.rv .opts{gap:6px}
+.rv .opt{font-size:16px;padding:8px 12px;cursor:default}
+.rv .opt .k{width:26px;height:26px}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--jade);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* modal & toast */
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(10,20,18,.45);display:grid;place-items:center;padding:20px}
+.modal{background:var(--surface);border-radius:var(--r-lg);padding:24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal p{margin-bottom:20px}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:10px;font-size:14px;max-width:90vw}
+
+/* flashcards */
+.deck-list{border-top:2px solid var(--ink)}
+.deck-row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.deck-row h3{font-size:20px}
+.deck-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;font-size:14px;color:var(--ink-2)}
+.deck-meta b{color:var(--ink)}
+.deck-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.create-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;border-top:2px solid var(--ink)}
+.create-item{padding:22px 0;border-bottom:1px solid var(--line)}
+.create-item h3{font-size:18px;margin-bottom:6px}
+.create-item p{color:var(--ink-2);font-size:15px;margin-bottom:12px}
+.field{display:block;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-size:15px}
+textarea.field{min-height:120px;font-family:var(--han);line-height:1.7;resize:vertical}
+.inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.inline .field{width:auto;flex:1;min-width:160px}
+.study{max-width:640px;margin:0 auto;padding:28px 0 80px}
+.study-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.progress-line{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:24px}
+.progress-line i{display:block;height:100%;background:var(--jade)}
+.card3d{perspective:1400px;cursor:pointer;display:block;width:100%;border:0;padding:0;background:none;text-align:center}
+.card-inner{position:relative;min-height:360px;transition:transform .45s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.card3d.flipped .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid var(--line);border-radius:18px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px}
+.face.back{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.card-inner{transition:none}}
+.word-cells{display:flex;flex-wrap:wrap;justify-content:center}
+.word-cells .cell{width:clamp(64px,16vw,104px);height:clamp(64px,16vw,104px);font-size:clamp(42px,10vw,70px);font-weight:600}
+.word-cells .cell + .cell{border-left:none}
+.f-hint{margin-top:18px;color:var(--ink-2);font-size:14px}
+.f-mean{font-size:24px;font-weight:600;line-height:1.35}
+.f-pin{font-size:20px;color:var(--jade);font-weight:600;margin-top:8px}
+.f-han{font-family:var(--han);font-size:44px;font-weight:600;line-height:1.2}
+.f-ex{margin-top:16px;font-family:var(--han);font-size:17px;color:var(--ink-2);line-height:1.7}
+.say{margin-top:14px}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.rate .btn{flex-direction:column;gap:2px;min-height:60px}
+.rate .btn small{font-weight:500;font-size:12px;color:var(--ink-2)}
+.rate .r0{border-color:var(--red);color:var(--red)}
+.rate .r3{border-color:var(--jade);color:var(--jade)}
+.kbd-hint{margin-top:14px;text-align:center;font-size:13px;color:var(--ink-2)}
+/* game */
+.game{min-height:100vh;display:flex;flex-direction:column}
+.gbar{height:8px;background:var(--line)}
+.gbar i{display:block;height:100%;width:100%;background:var(--jade);transition:width .2s linear}
+.game-body{flex:1;padding:32px 0 48px}
+.game-body .wrap{max-width:900px}
+.gq{text-align:center;margin-bottom:28px}
+.gq .klabel{color:var(--ink-2);font-size:15px}
+.gq .gprompt{font-size:clamp(26px,4.4vw,44px);font-weight:700;margin-top:8px;line-height:1.3}
+.gq .gprompt.han{font-family:var(--han);font-size:clamp(52px,10vw,96px);font-weight:600}
+.gstat{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.gtime{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--jade);color:var(--on-jade);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;align-items:center;gap:14px;min-height:100px;padding:16px 18px;border:0;border-radius:14px;color:#fff;font-size:clamp(17px,2.3vw,23px);font-weight:600;text-align:left;cursor:pointer;line-height:1.3;transition:opacity .2s,transform .1s}
+.tile:active{transform:scale(.98)}
+.tile[disabled]{cursor:default}
+.tile .tk{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.22);font-size:18px;font-family:var(--ui)}
+.tile .tt{flex:1}
+.tile .tc{flex:none;font-size:22px;font-family:var(--ui)}
+.tile.han .tt{font-family:var(--han);font-size:clamp(24px,3.4vw,34px)}
+.t0{background:#1a6a56}.t1{background:#8f650c}.t2{background:#a33b25}.t3{background:#2b5682}
+.tile.dim{opacity:.32}
+.tile.correct{outline:4px solid var(--ink);outline-offset:3px}
+.pin{font-size:clamp(52px,10vw,104px);font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums;line-height:1}
+.center{text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.chips span{padding:6px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:600}
+.board{max-width:560px;margin:0 auto}
+.board-row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);font-size:18px}
+.board-row .rk{font-size:22px;font-weight:700;color:var(--ink-2)}
+.board-row.me{background:var(--jade-soft)}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:28px 0}
+.pod{width:min(30%,180px);text-align:center}
+.pod .nm{font-weight:700;margin-bottom:4px;word-break:break-word}
+.pod .sc{font-size:14px;color:var(--ink-2);margin-bottom:8px}
+.pod .blk{border-radius:12px 12px 0 0;display:grid;place-items:center;font-size:40px;font-weight:700;color:#fff}
+.pod.p1 .blk{height:170px;background:#1a6a56}.pod.p2 .blk{height:124px;background:#8f650c}.pod.p3 .blk{height:90px;background:#a33b25}
+.feedback{text-align:center;padding:26px;border-radius:18px;color:#fff;margin-bottom:24px}
+.feedback.ok{background:#1a6a56}.feedback.no{background:#a33b25}
+.feedback .big{font-size:40px;font-weight:700;line-height:1.1}
+.feedback p{margin-top:6px;opacity:.92}
+.wait{text-align:center;padding:48px 0}
+.wait .big{font-size:28px;font-weight:700}
+@media (max-width:900px){.create-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.deck-row{grid-template-columns:1fr}.deck-actions{justify-content:flex-start}.rate .btn{min-height:54px;padding:6px}.tiles{grid-template-columns:1fr}.tile{min-height:72px}}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .hero-cells{justify-content:flex-start}
+  .hero-caption{text-align:left}
+  .parts{grid-template-columns:1fr}
+  .exam-body .wrap{grid-template-columns:1fr}
+  .sheet{position:static;order:2}
+  .sheet-grid{grid-template-columns:repeat(10,1fr)}
+  .qgrid.split{grid-template-columns:1fr}
+  .passage{max-height:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .score-row{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:44px 0 48px}
+  .sec{padding:48px 0}
+  .test-row{grid-template-columns:1fr}
+  .test-actions{justify-content:flex-start}
+  .part-row{grid-template-columns:1fr auto}
+  .part-row .barbox{grid-column:1 / -1;grid-row:2}
+  .hist-row{grid-template-columns:1fr auto}
+  .hist-row .hdate{grid-column:1 / -1}
+  .crit{grid-template-columns:1fr 60px}
+  .crit .cc{grid-column:1 / -1}
+  .exam-top .ttl .han{display:none}
+  .brand .bname{display:none}
+  .score-cell .big{font-size:38px}
+  .exam-foot .btn .lbl{display:none}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"></header>
+<main id="app"></main>
+
+<script>
+/* ======================= Nội dung đề (soạn gốc theo format HSK6) ======================= */
+const TEST1 = {
+  id: "de-mau-1",
+  title: "Đề mẫu 1",
+  note: "Bản rút gọn, có đủ 8 dạng bài của HSK6",
+  listening: { time: 720, parts: [
+    { type: "L1", groups: [
+      { audio: [{ t: "很多人以为熬夜以后多睡几个小时就能把觉补回来，其实并非如此。研究发现，长期睡眠不规律会打乱人体的生物钟，即使周末补觉，大脑的注意力和记忆力也很难完全恢复。所以，保持规律的作息比事后补觉更重要。" }],
+        items: [{ o: ["周末补觉效果很好", "熬夜对记忆力没有影响", "规律作息比补觉更重要", "生物钟很难被打乱"], a: 2,
+          e: "Câu cuối là ý chính: 保持规律的作息比事后补觉更重要. A và B trái với đoạn nghe; D sai vì đoạn nói ngủ thất thường sẽ làm rối loạn đồng hồ sinh học." }] },
+      { audio: [{ t: "我们小区门口新开了一家书店，店面不大，却很有特色。店主规定，顾客每买一本书，就可以免费留下一张写给陌生人的卡片，下一位买书的人会随机收到一张。开业才一个月，这里就成了附近年轻人最喜欢去的地方。" }],
+        items: [{ o: ["书店面积很大", "书店开了一年多", "顾客可以免费拿书", "书店受年轻人欢迎"], a: 3,
+          e: "成了附近年轻人最喜欢去的地方 nghĩa là được giới trẻ yêu thích. Cửa hàng 不大, mới mở 一个月; thứ miễn phí là tấm thiệp, không phải sách." }] },
+      { audio: [{ t: "竹子看起来十分柔弱，可它的生长速度却令人惊讶，有些品种一天能长高一米左右。不过，竹子在破土而出之前，往往要花好几年的时间在地下发展根系。正是这些看不见的积累，才让它后来能够迅速生长。" }],
+        items: [{ o: ["竹子一年只长一米", "竹子前几年主要在长根", "竹子的根系很浅", "竹子容易被风吹断"], a: 1,
+          e: "要花好几年的时间在地下发展根系 = mấy năm đầu chủ yếu phát triển rễ. A sai (一天 chứ không phải 一年); C, D không được nhắc." }] },
+      { audio: [{ t: "说话的艺术不仅在于说什么，更在于什么时候说。同样一句建议，在对方情绪激动时提出，很可能被当成批评；等对方冷静下来再说，往往更容易被接受。" }],
+        items: [{ o: ["提建议要选择合适的时机", "批评别人要直接", "情绪激动时容易接受建议", "说话内容比时机重要"], a: 0,
+          e: "Ý chính nằm ở 更在于什么时候说: thời điểm quan trọng. C và D ngược với đoạn nghe." }] }
+    ]},
+    { type: "L2", groups: [
+      { audio: [
+          { s: "女", t: "今天我们请到了“山里书屋”项目的发起人李先生。李先生，您当初为什么想到在山区建图书室？" },
+          { s: "男", t: "我自己就是在山里长大的。小时候家里几乎没有课外书，一本旧杂志我能翻来覆去看好几遍。后来到城市读书，我才发现阅读的差距对一个孩子的影响有多大。" },
+          { s: "女", t: "项目开始的时候遇到过什么困难吗？" },
+          { s: "男", t: "最大的困难不是钱，而是怎么让书真正被读。一开始我们送了很多书，可半年后再去，发现不少书还整整齐齐地放在柜子里，根本没人翻过。" },
+          { s: "女", t: "后来你们是怎么解决的？" },
+          { s: "男", t: "我们培训当地的老师和家长做“阅读引导员”，每周组织读书会，让孩子们自己挑书、讲故事。现在孩子们借书的次数比以前多了五倍。" },
+          { s: "女", t: "对于想参与公益的年轻人，您有什么建议？" },
+          { s: "男", t: "不要只凭一时的热情。公益是一件需要长期坚持的事，先想清楚自己能持续付出多少时间，再决定怎么参与。" }
+        ],
+        items: [
+          { q: "男的为什么发起这个项目？", o: ["想当老师", "自己小时候缺少课外书", "城市孩子不爱读书", "政府提出了要求"], a: 1, e: "Anh ấy lớn lên ở vùng núi, 小时候家里几乎没有课外书." },
+          { q: "项目初期最大的困难是什么？", o: ["资金不够", "交通不便", "书送去了却没人读", "缺少图书"], a: 2, e: "最大的困难不是钱，而是怎么让书真正被读: sách gửi đến nhưng 根本没人翻过." },
+          { q: "他们后来采取了什么办法？", o: ["送更多的书", "培训阅读引导员", "建新的教室", "请作家去讲课"], a: 1, e: "培训当地的老师和家长做“阅读引导员”." },
+          { q: "男的对年轻人有什么建议？", o: ["要长期坚持", "先赚钱再做公益", "多去山区旅行", "凭热情行动"], a: 0, e: "公益是一件需要长期坚持的事; D bị phủ định bởi 不要只凭一时的热情." }
+        ] }
+    ]},
+    { type: "L3", groups: [
+      { audio: [{ t: "有一位画家，每天都会到公园里画同一座桥。有人好奇地问他：“同一座桥，你已经画了三年，难道不觉得无聊吗？”画家笑着回答：“桥是同一座桥，可光线、天气、季节每天都不一样，我的心情也不一样。我画的不是桥，而是每一天。”后来，他把这些画按时间顺序挂在一起，办了一次画展。观众站在画前，仿佛看到了时间在流动。许多人说，这次画展让他们学会了重新观察身边那些习以为常的东西。" }],
+        items: [
+          { q: "画家每天画什么？", o: ["公园的花", "同一座桥", "不同的人", "自己的家"], a: 1, e: "每天都会到公园里画同一座桥." },
+          { q: "画家认为每天的画有什么不同？", o: ["桥的形状变了", "用的颜料不同", "光线和心情不同", "观众不同"], a: 2, e: "光线、天气、季节每天都不一样，我的心情也不一样." },
+          { q: "这段话主要想告诉我们什么？", o: ["要学会观察身边的事物", "画家很难成功", "画画需要天赋", "要经常去旅行"], a: 0, e: "Câu kết: 学会了重新观察身边那些习以为常的东西." }
+        ] },
+      { audio: [{ t: "近年来，“城市农场”在不少大城市流行起来。人们利用楼顶、阳台，甚至废弃的停车场种植蔬菜。支持者认为，城市农场不仅能为居民提供新鲜的食物，还能降低夏季的室内温度，减少能源消耗。此外，一起种菜也让原本互不认识的邻居有了交流的机会。不过，也有专家提醒，城市的空气和土壤中可能含有污染物，种植前最好先对土壤进行检测，以确保食品安全。" }],
+        items: [
+          { q: "城市农场一般建在哪里？", o: ["郊区", "楼顶和阳台", "学校操场", "河边"], a: 1, e: "利用楼顶、阳台，甚至废弃的停车场." },
+          { q: "下列哪项不是城市农场的好处？", o: ["提供新鲜食物", "降低室内温度", "增进邻里交流", "提高房价"], a: 3, e: "A, B, C đều được nhắc; giá nhà không xuất hiện trong bài." },
+          { q: "专家提醒人们注意什么？", o: ["浇水的时间", "蔬菜的品种", "土壤是否被污染", "种植的成本"], a: 2, e: "土壤中可能含有污染物，种植前最好先对土壤进行检测." }
+        ] }
+    ]}
+  ]},
+  reading: { time: 1500, parts: [
+    { type: "R1", groups: [
+      { items: [{ o: ["这本小说情节曲折，人物形象鲜明，深受读者喜爱。", "通过这次社会实践，使我们认识到团队合作的重要性。", "他从小就对天文学产生了浓厚的兴趣。", "只有坚持锻炼，才能拥有健康的身体。"], a: 1,
+        e: "Lỗi thiếu chủ ngữ: 通过……使…… làm câu không có chủ ngữ. Sửa: bỏ 通过 hoặc bỏ 使." }] },
+      { items: [{ o: ["我们要不断提高自己的写作水平。", "这家餐厅的菜味道不错，价格也比较合理。", "这个问题我们已经讨论过很多次了。", "春天的西湖是一个美丽的季节。"], a: 3,
+        e: "Lỗi chủ ngữ và tân ngữ không khớp: 西湖 không thể 是 一个季节. Sửa: 西湖的春天是一个美丽的季节 hoặc 春天的西湖非常美丽." }] },
+      { items: [{ o: ["他的建议得到了大家的一致赞同。", "经过三年的努力，他终于完成了这部作品。", "这次比赛，参赛选手大约有五百人左右。", "阅读能帮助我们开阔视野。"], a: 2,
+        e: "Lỗi thừa từ: 大约 và 左右 cùng nghĩa “khoảng”. Chỉ giữ một trong hai." }] },
+      { items: [{ o: ["我们应该防止类似的事故不再发生。", "她说话的声音很轻，但每个字都很清楚。", "这座古城保留了许多明清时期的建筑。", "老人把一生的积蓄捐给了家乡的学校。"], a: 0,
+        e: "Lỗi phủ định kép: 防止 đã mang nghĩa “ngăn không cho”, thêm 不再 làm ngược nghĩa. Sửa: 防止类似的事故再次发生." }] }
+    ]},
+    { type: "R2", groups: [
+      { passage: "人的记忆并不像录像机那样，能够{1}地记录一切。每次回忆时，大脑都会对信息进行重新{2}，因此，同一件事，过几年再讲，细节可能已经{3}了很大的变化。",
+        items: [{ o: ["完整　组合　发生", "完美　组装　产生", "完全　结合　出现", "整齐　组织　引起"], a: 0,
+          e: "完整地记录 (ghi lại trọn vẹn), 重新组合 (sắp xếp lại), 发生变化 là kết hợp cố định. 组装 dùng cho máy móc; 整齐 nói về sự ngay ngắn." }] },
+      { passage: "茶在中国有着{1}的历史。早在唐代，人们就已经把饮茶当作一种生活{2}。宋代以后，茶馆更是遍布城乡，成为人们休闲和{3}信息的重要场所。",
+        items: [{ o: ["悠久　习惯　交流", "长久　风俗　交换", "古老　爱好　交往", "漫长　方法　传达"], a: 0,
+          e: "悠久的历史 là kết hợp cố định; 生活习惯 tự nhiên; 交流信息 = trao đổi thông tin. 生活方法 và 交往信息 đều không đúng cách dùng." }] },
+      { passage: "失败并不可怕，可怕的是失去{1}的勇气。许多成功人士都{2}过无数次挫折，但他们总能从中{3}教训，调整方向，最终实现目标。",
+        items: [{ o: ["重新开始　经历　吸取", "重复开始　经过　吸收", "再次出发　经验　获取", "从头做起　遇见　拿取"], a: 0,
+          e: "经历挫折 và 吸取教训 là cặp kết hợp chuẩn. 经验 là danh từ nên không đứng trước 过; 吸收教训 và 拿取教训 không tự nhiên." }] }
+    ]},
+    { type: "R3", groups: [
+      { passage: "很多人都有拖延的习惯，明明知道事情很重要，却总想着“明天再做”。心理学家认为，{1}。当一项任务让人感到困难、无聊或者焦虑时，大脑会本能地选择逃避，转而去做一些能带来即时快乐的事情，比如刷手机、看视频。\n那么，怎样才能摆脱拖延呢？首先，可以把大任务拆分成几个小步骤。{2}，完成每一步都会带来成就感，这种感觉会推动人继续往下做。其次，{3}。研究表明，一旦开始行动，人们往往就能坚持下去，最难的其实是开头那几分钟。\n另外，环境也很重要。如果书桌上摆满了零食和手机，{4}。因此，工作时最好把容易让人分心的东西放远一点。最后，不要对自己过于苛刻。偶尔拖延是正常的，{5}，比一味自责更有意义。",
+        options: ["人就很难集中注意力", "拖延的本质并不是懒惰，而是一种情绪管理问题", "及时调整状态、重新出发", "小任务看起来更容易完成", "可以给自己规定“只做五分钟”"],
+        items: [
+          { a: 1, e: "Sau 心理学家认为 cần một nhận định; câu tiếp theo giải thích cơ chế cảm xúc (困难、无聊或者焦虑), khớp với B." },
+          { a: 3, e: "Ngay sau “chia nhỏ nhiệm vụ” là lý do: 小任务看起来更容易完成, rồi mới đến 成就感." },
+          { a: 4, e: "其次 mở ra cách thứ hai; câu sau nói “bắt đầu là khó nhất”, khớp với “chỉ làm năm phút”." },
+          { a: 0, e: "Cấu trúc 如果……，人就…… : bàn đầy đồ ăn vặt thì khó tập trung." },
+          { a: 2, e: "Cần một cụm làm chủ ngữ cho 比一味自责更有意义: 及时调整状态、重新出发." }
+        ] }
+    ]},
+    { type: "R4", groups: [
+      { passage: "在中国北方的一些村庄，至今还保留着一种传统手艺：剪纸。一把剪刀、一张红纸，在手艺人手中几分钟就能变成栩栩如生的花鸟鱼虫。过去，剪纸主要用于节日装饰，人们把它贴在窗户上，叫作“窗花”，表达对新一年的美好祝愿。\n随着城市化的发展，会剪纸的年轻人越来越少，这门手艺一度面临失传的危险。近几年，一些年轻设计师开始把剪纸元素运用到服装、包装和动画中，让传统图案以新的形式走进现代生活。有的手艺人还在网上开设课程，吸引了上万名学员。\n也有人担心，商业化会让剪纸失去原本的味道。但更多人认为，传统只有不断被使用，才能真正活下去。在他们看来，保护传统最好的办法，不是把它放进博物馆，而是让更多人愿意拿起剪刀。",
+        items: [
+          { q: "过去人们贴“窗花”是为了什么？", o: ["保暖", "表达新年祝愿", "装饰博物馆", "出售赚钱"], a: 1, e: "表达对新一年的美好祝愿." },
+          { q: "第二段主要讲的是什么？", o: ["剪纸的历史", "剪纸的制作方法", "剪纸面临的困境和新的发展", "年轻人不喜欢传统"], a: 2, e: "Đoạn 2 nói nguy cơ thất truyền rồi đến cách làm mới (thiết kế, khóa học online)." },
+          { q: "根据上文，下列哪项正确？", o: ["所有人都支持剪纸商业化", "剪纸只能用红纸", "有人在网上教剪纸", "剪纸已经失传了"], a: 2, e: "有的手艺人还在网上开设课程. A sai vì 也有人担心; D sai vì chỉ 一度面临失传." }
+        ] },
+      { passage: "你有没有发现，在超市排队时，旁边那一队似乎总是走得比自己这一队快？这种感觉其实有心理学上的解释。\n首先，人们对“损失”比对“收获”更敏感。当旁边的队伍前进时，我们会觉得自己“吃亏”了，这种感受会被放大；而当自己这队走得快时，我们往往不太注意。其次，假如超市有三条队，从概率上说，自己所在的队是最快的可能性只有三分之一。也就是说，大多数时候，确实至少有一条队比自己的快。\n商家也注意到了排队带给顾客的焦虑。一些超市开始采用“一条长队、多个窗口”的方式：所有顾客排成一队，哪个收银台空了，排在最前面的人就去哪里。这种方法虽然看起来队伍很长，但每个人的等待时间更公平，顾客的抱怨也明显减少了。",
+        items: [
+          { q: "人们为什么觉得旁边的队更快？", o: ["旁边的队人少", "人对损失更敏感", "收银员速度不同", "自己排错了队"], a: 1, e: "人们对“损失”比对“收获”更敏感." },
+          { q: "根据第二段，有三条队时，自己的队最快的可能性是：", o: ["一半", "三分之一", "三分之二", "四分之一"], a: 1, e: "自己所在的队是最快的可能性只有三分之一." },
+          { q: "“一条长队、多个窗口”的方式有什么好处？", o: ["队伍变短了", "收银员更少", "等待时间更公平", "商品更便宜"], a: 2, e: "每个人的等待时间更公平; A sai vì 看起来队伍很长." }
+        ] }
+    ]}
+  ]},
+  writing: {
+    readTime: 360, writeTime: 1200, target: [220, 320],
+    passage: "小镇上有一家开了四十多年的修表铺，主人是一位姓陈的老师傅。随着手机的普及，戴手表的人越来越少，来修表的顾客也一年比一年少。邻居们都劝他把铺子关了，租给别人开奶茶店，每个月还能多赚不少钱。陈师傅总是笑笑，说：“再等等。”\n一天傍晚，一个年轻人走进铺子，从口袋里拿出一块很旧的手表。表盘已经裂了，指针也早就不动了。年轻人说，这是他爷爷留下的，爷爷去世前一直戴着它。他跑了好几家店，人家都说零件太老，修不了，也不值得修。\n陈师傅接过手表，戴上放大镜仔细看了很久。他说：“零件确实已经不生产了，不过我可以试试自己做。”接下来的两个星期，他每天关门以后还在灯下打磨零件，失败了好几次，又重新开始。\n两个星期后，年轻人再来的时候，那块表已经重新走了起来，滴答滴答的声音在安静的小铺里显得格外清楚。年轻人握着手表，半天说不出话来。他要付钱，陈师傅只收了很少的一点材料费。\n年轻人走后，邻居问陈师傅：“花了这么多工夫，才收这么点钱，图什么呢？”陈师傅指了指墙上挂满的各式各样的旧表，说：“很多人以为我修的是表，其实我修的是人们舍不得丢掉的回忆。只要还有人需要，这个铺子就得开着。”\n后来，这个故事被年轻人发到了网上，越来越多的人带着家里的老物件来到小镇。修表铺不但没有关门，反而比以前更热闹了。"
+  }
+};
+
+const TEST2 = {
+  "id": "de-mau-2",
+  "title": "Đề mẫu 2",
+  "note": "Bản rút gọn, có đủ 8 dạng bài của HSK6",
+  "listening": {
+    "time": 720,
+    "parts": [
+      {
+        "type": "L1",
+        "groups": [
+          {
+            "audio": [
+              {
+                "t": "很多人在做决定时容易陷入“选择困难”，总想找到一个十全十美的方案。实际上，世界上很少有绝对完美的选择。与其在犹豫中浪费大量时间，不如先选一个相对合适的方向行动起来，在过程中再不断调整。"
+              }
+            ],
+            "items": [
+              {
+                "o": [
+                  "做决定前必须找到完美方案",
+                  "犹豫不决能帮人避免错误",
+                  "先行动再调整比一味犹豫更好",
+                  "大多数人没有选择困难"
+                ],
+                "a": 2,
+                "e": "Câu cuối nêu rõ ý chính: 与其在犹豫中浪费大量时间，不如先选一个相对合适的方向行动起来，在过程中再不断调整."
+              }
+            ]
+          },
+          {
+            "audio": [
+              {
+                "t": "以前人们认为，老年人的大脑功能一定会随着年龄增长而不断退化。但近年来的脑科学研究表明，只要保持学习新技能的习惯，比如学习一门外语或乐器，大脑依然能够建立新的神经连接，保持活跃状态。"
+              }
+            ],
+            "items": [
+              {
+                "o": [
+                  "老年人无法学会新技能",
+                  "学习新技能有助于保持大脑活跃",
+                  "大脑功能退化是完全不可逆的",
+                  "学习乐器比学外语更有效"
+                ],
+                "a": 1,
+                "e": "Đoạn nghe khẳng định: 只要保持学习新技能的习惯……大脑依然能够建立新的神经连接，保持活跃状态."
+              }
+            ]
+          },
+          {
+            "audio": [
+              {
+                "t": "这家博物馆最近推出了一项特别活动：允许观众在指定区域内用手触摸部分文物复制品。馆长表示，对于视力障碍者以及喜欢通过触觉感受历史的孩子来说，这种体验比隔着玻璃观看更有意义。"
+              }
+            ],
+            "items": [
+              {
+                "o": [
+                  "观众可以随意触摸所有真品",
+                  "博物馆禁止儿童参观",
+                  "触摸复制品能带来更深的体验",
+                  "这项活动只针对视力障碍者"
+                ],
+                "a": 2,
+                "e": "Khách tham quan được chạm vào 文物复制品 (bản sao cổ vật), giúp mang lại trải nghiệm ý nghĩa hơn việc nhìn qua tủ kính."
+              }
+            ]
+          },
+          {
+            "audio": [
+              {
+                "t": "在职场上，有些人每天忙得不可开交，加班到深夜，可业绩却并不突出。原因往往在于他们分不清事情的轻重缓急，把大量精力花在了琐碎的小事上，反而忽略了真正重要的核心工作。"
+              }
+            ],
+            "items": [
+              {
+                "o": [
+                  "加班越多业绩一定越好",
+                  "工作要分清主次和轻重缓急",
+                  "琐碎的小事完全不需要处理",
+                  "职场人普遍不喜欢加班"
+                ],
+                "a": 1,
+                "e": "Nguyên nhân làm việc kém hiệu quả là 分不清事情的轻重缓急 (không phân biệt được việc nặng nhẹ, gấp gáp)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "L2",
+        "groups": [
+          {
+            "audio": [
+              {
+                "s": "女",
+                "t": "陈教授，现在很多博物馆都在利用数字技术推出“云展览”，您怎么看这一趋势？"
+              },
+              {
+                "s": "男",
+                "t": "我认为这是非常好的补充。过去受地理位置和时间的限制，很多人一辈子都去不了一次大型博物馆。现在通过手机或电脑，就能高清欣赏到珍贵文物，甚至能看到肉眼难以察觉的细节。"
+              },
+              {
+                "s": "女",
+                "t": "那“云展览”会不会导致线下参观的人数减少呢？"
+              },
+              {
+                "s": "男",
+                "t": "恰恰相反。根据我们的统计，线上展览做得越好的博物馆，线下门票反而越难抢。很多观众在网上被吸引后，更想亲自到现场感受那种真实的氛围。"
+              },
+              {
+                "s": "女",
+                "t": "目前推广数字博物馆还存在哪些难点？"
+              },
+              {
+                "s": "男",
+                "t": "主要在于经费和专业人才。对文物进行高精度三维扫描需要昂贵的设备，既懂文物保护又懂数字技术的复合型人才也非常紧缺。"
+              }
+            ],
+            "items": [
+              {
+                "q": "男的认为“云展览”有什么优点？",
+                "o": [
+                  "可以完全取代线下参观",
+                  "能突破时空限制欣赏文物细节",
+                  "门票价格非常便宜",
+                  "不需要任何设备支持"
+                ],
+                "a": 1,
+                "e": "Giáo sư Trần nói triển lãm trực tuyến giúp vượt qua giới hạn địa lý, thời gian và nhìn rõ chi tiết cổ vật."
+              },
+              {
+                "q": "“云展览”对线下参观产生了什么影响？",
+                "o": [
+                  "线下游客大幅减少",
+                  "线下门票变得更受欢迎",
+                  "博物馆不得不关闭展厅",
+                  "没有任何影响"
+                ],
+                "a": 1,
+                "e": "线上展览做得越好的博物馆，线下门票反而越难抢 (vé tham quan trực tiếp càng khó săn/càng hút khách)."
+              },
+              {
+                "q": "推广数字博物馆目前最大的难点是什么？",
+                "o": [
+                  "观众不感兴趣",
+                  "文物数量太少",
+                  "缺少资金和复合型人才",
+                  "网络速度太慢"
+                ],
+                "a": 2,
+                "e": "主要在于经费和专业人才."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "L3",
+        "groups": [
+          {
+            "audio": [
+              {
+                "t": "在非洲的一些草原上，生活着一种叫作“蜜獾”的动物。它体型不大，却以胆大著称，甚至敢从狮子嘴边抢食物。更有趣的是，蜜獾和一种叫“响蜜鴷”的小鸟有着奇妙的合作关系。响蜜鴷非常喜欢吃蜂蜡，但它自己无法打破坚固的蜂巢；而蜜獾爱吃蜂蜜，却很难在茂密的树林里找到蜂巢。于是，每当响蜜鴷发现蜂巢，就会飞到蜜獾面前发出特殊的叫声，引导蜜獾跟它走。蜜獾找到蜂巢后，用锋利的爪子把蜂巢扒开，美美地吃一顿蜂蜜，剩下的蜂蜡就留给了响蜜鴷。"
+              }
+            ],
+            "items": [
+              {
+                "q": "响蜜鴷为什么要寻找蜜獾？",
+                "o": [
+                  "害怕被狮子吃掉",
+                  "自己打不开坚固的蜂巢",
+                  "想和蜜獾比赛跑步",
+                  "找不到喝水的地方"
+                ],
+                "a": 1,
+                "e": "响蜜鴷非常喜欢吃蜂蜡，但它自己无法打破坚固的蜂巢."
+              },
+              {
+                "q": "响蜜鴷和蜜獾是怎么分工合作的？",
+                "o": [
+                  "小鸟带路，蜜獾扒开蜂巢",
+                  "蜜獾找路，小鸟赶走蜜蜂",
+                  "小鸟负责储存蜂蜜",
+                  "蜜獾负责保护小鸟的巢"
+                ],
+                "a": 0,
+                "e": "Chim dẫn đường (引导蜜獾跟它走), lửng mật dùng vuốt phá tổ ong (把蜂巢扒开)."
+              },
+              {
+                "q": "这段话主要介绍了什么？",
+                "o": [
+                  "非洲草原的气候特点",
+                  "两种动物之间的互利合作",
+                  "蜂蜜的营养价值",
+                  "狮子捕猎的技巧"
+                ],
+                "a": 1,
+                "e": "Đoạn văn kể về mối quan hệ hợp tác đôi bên cùng có lợi (奇妙的合作关系) giữa lửng mật và chim dẫn mật."
+              }
+            ]
+          },
+          {
+            "audio": [
+              {
+                "t": "心理学家曾做过一个有趣的实验：他们让两组志愿者分别评价同一幅画作。第一组被告知这幅画是著名大师的真迹，第二组则被告知这只是一个普通学生的习作。结果，第一组志愿者普遍认为画作构图精妙、情感深沉；而第二组却挑出了许多毛病，觉得画面显得很稚嫩。这种心理现象被称为“权威效应”。它提醒我们，在评价事物时，往往容易受到外在标签的影响，而忽略了事物本身的价值。"
+              }
+            ],
+            "items": [
+              {
+                "q": "第一组志愿者对这幅画的评价如何？",
+                "o": [
+                  "认为画得非常稚嫩",
+                  "给出了很高的评价",
+                  "觉得色彩太暗淡",
+                  "拒绝做出评价"
+                ],
+                "a": 1,
+                "e": "Nhóm 1 khen bức tranh 构图精妙、情感深沉 (bố cục tinh xảo, tình cảm sâu sắc)."
+              },
+              {
+                "q": "这个实验主要说明了什么道理？",
+                "o": [
+                  "普通学生画不出好作品",
+                  "艺术欣赏需要专业知识",
+                  "人的判断容易受外在标签影响",
+                  "大师的作品一定没有缺点"
+                ],
+                "a": 2,
+                "e": "Câu kết: 往往容易受到外在标签的影响，而忽略了事物本身的价值."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "time": 1500,
+    "parts": [
+      {
+        "type": "R1",
+        "groups": [
+          {
+            "items": [
+              {
+                "o": [
+                  "能否保持乐观的心态，是决定一个人成功的关键。",
+                  "这部纪录片真实地记录了野生动物的生存状态。",
+                  "随着环保意识的增强，越来越多的人开始选择绿色出行。",
+                  "这座桥梁的设计充分考虑了当地的地质条件。"
+                ],
+                "a": 0,
+                "e": "Lỗi bất tương xứng hai mặt - một mặt (两面对一面): Vế đầu dùng 能否 (có thể hay không - 2 mặt), vế sau chỉ có 成功 (thành công - 1 mặt). Sửa: thêm 能否 trước 成功 hoặc bỏ 能否."
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "o": [
+                  "他不仅精通英语，而且法语也说得十分流利。",
+                  "为了防止这类安全隐患不再出现，学校加强了巡查力度。",
+                  "经过几个月的治疗，老人的身体逐渐恢复了健康。",
+                  "图书馆为我们提供了安静舒适的学习环境。"
+                ],
+                "a": 1,
+                "e": "Lỗi phủ định kép: 防止 (ngăn ngừa) đi với 不再 làm sai nghĩa. Sửa: bỏ 不, đổi thành 再次."
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "o": [
+                  "大家的眼睛都集中到主席台上。",
+                  "这本书深入浅出地介绍了量子力学的基本原理。",
+                  "无论遇到多大的困难，他从不轻言放弃。",
+                  "秋天是香山红叶最美的季节。"
+                ],
+                "a": 0,
+                "e": "Lỗi kết hợp từ (搭配不当): 眼睛 (đôi mắt) không thể 集中 (tập trung). Phải sửa 眼睛 thành 目光 (ánh mắt)."
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "o": [
+                  "科学家们正在积极探索宇宙的奥秘。",
+                  "他把昨天发生的事情一五一十地告诉了老师。",
+                  "据统计，今年参观该展览的人数比去年增长了一倍多。",
+                  "由于天气恶劣的原因，原定于今天上午的航班被迫取消了。"
+                ],
+                "a": 3,
+                "e": "Lỗi lặp cấu trúc (句式杂糅): 由于…… và ……的原因 bị dùng chồng chéo. Chỉ giữ 由于天气恶劣 hoặc 因为天气恶劣的原因."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "R2",
+        "groups": [
+          {
+            "passage": "在快节奏的现代生活中，人们常常习惯于用手机{1}沟通，面对面深谈的机会反而越来越少。其实，文字和表情包虽然方便，却很难完全{2}眼神和语气中所包含的微妙情感。偶尔放下手机，与亲友坐下来好好聊一聊，更能{3}彼此之间的距离。",
+            "items": [
+              {
+                "o": [
+                  "进行　传达　拉近",
+                  "实行　传播　拉长",
+                  "举行　传递　缩短",
+                  "开展　传染　靠近"
+                ],
+                "a": 0,
+                "e": "进行沟通 (tiến hành giao tiếp), 传达情感 (truyền đạt tình cảm), 拉近距离 (kéo gần khoảng cách) là các cụm từ cố định chuẩn xác."
+              }
+            ]
+          },
+          {
+            "passage": "科学研究需要严谨的态度和{1}的毅力。很多重大的科学发现，并不是靠一时的运气，而是科学家们在实验室里经过成千上万次重复实验、不断{2}经验才最终{3}的。",
+            "items": [
+              {
+                "o": [
+                  "顽强　总结　取得",
+                  "坚固　团结　获取",
+                  "强硬　结合　获得",
+                  "牢固　归结　赢得"
+                ],
+                "a": 0,
+                "e": "顽强的毅力 (ý chí kiên cường), 总结经验 (tổng kết kinh nghiệm), 取得发现/成果 (đạt được phát hiện/thành quả)."
+              }
+            ]
+          },
+          {
+            "passage": "丝绸之路不仅是一条古代的商业贸易通道，更是一条文化交流的纽带。通过这条道路，中国的丝绸、瓷器和造纸术传向了西方，而西域的音乐、舞蹈和农作物也{1}传入中原，极大地{2}了中华文化的内涵，对世界文明的{3}产生了深远影响。",
+            "items": [
+              {
+                "o": [
+                  "陆续　丰富　进程",
+                  "连续　丰满　过程",
+                  "继续　丰盛　路程",
+                  "持续　丰收　工程"
+                ],
+                "a": 0,
+                "e": "陆续传入 (lần lượt truyền vào), 丰富内涵 (làm phong phú nội hàm), 文明的进程 (tiến trình văn minh)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "R3",
+        "groups": [
+          {
+            "passage": "日常生活中，我们经常会遇到各种塑料制品，比如矿泉水瓶、外卖餐盒等。仔细观察这些塑料制品的底部，{1}，三角形里面还标有从1到7的数字。这些数字可不是随便印上去的，{2}。\n比如，数字“1”通常出现在矿泉水瓶和碳酸饮料瓶上。这种材料耐热性较差，{3}，否则容易释放出对人体有害的物质。因此，这类瓶子最好不要用来装热水，也不建议反复长期使用。\n再比如，数字“5”常见于微波炉专用餐盒。它的耐高温性能较好，{4}。不过需要注意的是，有些餐盒的盒身是5号材料，但盒盖却不是，{5}。",
+            "options": [
+              "所以在加热前最好先把盖子取下来",
+              "你会发现一个由三个箭头组成的三角形标志",
+              "一旦温度超过70摄氏度就容易变形",
+              "而是代表着不同的塑料材质和适用范围",
+              "可以在小心清洁后重复使用"
+            ],
+            "items": [
+              {
+                "a": 1,
+                "e": "Vế sau nhắc tới 三角形里面 (bên trong hình tam giác), nên chỗ trống 1 phải giới thiệu biểu tượng hình tam giác (B)."
+              },
+              {
+                "a": 3,
+                "e": "Cấu trúc 不是……而是……: những con số này không phải in bừa mà đại diện cho chất liệu nhựa (D)."
+              },
+              {
+                "a": 2,
+                "e": "Giải thích cho 耐热性较差 (chịu nhiệt kém) là vượt quá 70 độ sẽ biến dạng (C)."
+              },
+              {
+                "a": 4,
+                "e": "Vì chịu nhiệt tốt nên có thể tái sử dụng sau khi rửa sạch (E)."
+              },
+              {
+                "a": 0,
+                "e": "Nắp hộp không phải chất liệu số 5 nên trước khi quay lò vi sóng cần tháo nắp ra (A)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "R4",
+        "groups": [
+          {
+            "passage": "在自然界中，许多植物拥有令人惊叹的“自卫”能力。当毛毛虫啃食烟草的叶片时，烟草并不会坐以待毙。它能通过毛毛虫唾液中的化学成分，准确识别出入侵者的身份，随即释放出一种特殊的挥发性气体。\n这种气体在空气中扩散开来，就像发出了“求救信号”。附近的一种寄生蜂闻到这种气味后，会迅速飞过来，将卵产在毛毛虫体内，从而消灭害虫，保护了烟草。\n更神奇的是，周围其他健康的烟草植株接收到这种气体信号后，也会提前在叶片中积累苦味物质，让毛毛虫难以下咽。科学家们正在深入研究植物的这种“化学语言”，希望未来能利用这一机制开发出更环保的防虫方法，减少化学农药的使用。",
+            "items": [
+              {
+                "q": "烟草是通过什么识别出毛毛虫的？",
+                "o": [
+                  "叶片被咬的形状",
+                  "毛毛虫爬行的声音",
+                  "毛毛虫唾液中的化学成分",
+                  "周围空气的温度变化"
+                ],
+                "a": 2,
+                "e": "Đoạn 1: 通过毛毛虫唾液中的化学成分，准确识别出入侵者的身份."
+              },
+              {
+                "q": "周围其他烟草接收到信号后会怎么做？",
+                "o": [
+                  "立刻闭合所有叶片",
+                  "提前在叶片中积累苦味物质",
+                  "吸引更多毛毛虫过来",
+                  "停止吸收水分"
+                ],
+                "a": 1,
+                "e": "Đoạn 3: 提前在叶片中积累苦味物质，让毛毛虫难以下咽."
+              },
+              {
+                "q": "科学家研究植物“化学语言”的目的是什么？",
+                "o": [
+                  "培育味道更甜的烟草",
+                  "消灭所有的寄生蜂",
+                  "开发环保的防虫方法",
+                  "让植物学会发出声音"
+                ],
+                "a": 2,
+                "e": "Câu cuối: 希望未来能利用这一机制开发出更环保的防虫方法，减少化学农药的使用."
+              }
+            ]
+          },
+          {
+            "passage": "“钝感力”是近年来在心理学和职场领域经常被提及的一个词。与“敏感”相对，钝感力并不是指反应迟钝或麻木不仁，而是一种在面对挫折、批评或环境变化时，能够保持情绪稳定、不轻易被负面情绪击垮的心理承受能力。\n生活中，过于敏感的人往往容易陷入内耗。别人一句无心的话，他们可能会反复琢磨半天；工作上的一点小失误，也会让他们整夜睡不着觉。长期处于这种紧绷状态，不仅消耗精力，还会影响身心健康。\n而拥有钝感力的人，懂得“抓大放小”。他们遇到批评时，会客观分析其中合理的部分加以改进，而把情绪化的指责自动过滤掉；遇到失败时，他们能很快接受现实，把注意力转向如何解决问题。可以说，在充满不确定性的时代，适度的钝感力是一种珍贵的自我保护智慧。",
+            "items": [
+              {
+                "q": "根据文章，“钝感力”指的是什么？",
+                "o": [
+                  "大脑反应速度比别人慢",
+                  "对周围的一切都漠不关心",
+                  "面对挫折和批评时保持情绪稳定的能力",
+                  "逃避现实问题的一种借口"
+                ],
+                "a": 2,
+                "e": "Đoạn 1 định nghĩa: 在面对挫折、批评或环境变化时，能够保持情绪稳定、不轻易被负面情绪击垮的心理承受能力."
+              },
+              {
+                "q": "过于敏感的人在生活中容易出现什么问题？",
+                "o": [
+                  "经常犯严重的错误",
+                  "容易陷入精神内耗，影响健康",
+                  "不愿意听取任何人的建议",
+                  "工作能力特别差"
+                ],
+                "a": 1,
+                "e": "Đoạn 2: 过于敏感的人往往容易陷入内耗……不仅消耗精力，还会影响身心健康."
+              },
+              {
+                "q": "拥有钝感力的人面对批评时通常会怎么做？",
+                "o": [
+                  "当场与对方激烈争辩",
+                  "完全无视所有意见",
+                  "吸收合理建议，过滤情绪化指责",
+                  "长时间自责并感到沮丧"
+                ],
+                "a": 2,
+                "e": "Đoạn 3: 客观分析其中合理的部分加以改进，而把情绪化的指责自动过滤掉."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "writing": {
+    "readTime": 360,
+    "writeTime": 1200,
+    "target": [
+      220,
+      320
+    ],
+    "passage": "北方的一座老城里，有一条名叫“青石巷”的胡同，巷口有一家开了三十多年的旧书店，店主是退休教师周先生。书店里没有华丽的装修，木头书架上密密麻麻地摆满了各种二手书，空气中总是弥漫着淡淡的油墨和旧纸张的味道。\n随着网络购书和电子阅读的兴起，逛实体旧书店的人越来越少。书店的生意日渐冷清，有时候一整天也卖不出几本书，连房租都快付不起了。女儿劝周先生把书店关了，回乡下养老，可周先生总是舍不得，他说：“这些书都是有生命的，我得帮它们找到真正懂它们的新主人。”\n去年秋天，一位名叫林晓的大学生在偶然间走进了这家旧书店。她正在写一篇关于老城历史的毕业论文，跑遍了市里的图书馆都没找到几本关键的地方志资料。没想到，周先生听完她的需求后，戴上老花镜，在角落的书堆里翻找了半个多小时，竟然真的帮她找出了两本上世纪八十年代出版的旧书。\n林晓感动极了，她不仅顺利完成了论文，还在社交平台上写了一篇长文，详细记录了自己在青石巷旧书店的这段奇遇，并附上了书店的照片。文章发布后，迅速引起了许多爱书人的关注。周末时，不少年轻人专门按照地址找过来淘书，有的还把自己闲置的好书捐给书店。\n周先生见状，干脆在书店里腾出一张长桌，免费提供茶水，让大家可以在这里看书、交流。如今，青石巷旧书店不仅度过了经营危机，还成了这座老城里一处温暖的文化角落。"
+  }
+};
+
+const TEST3 = {
+  "id": "de-mau-3",
+  "title": "Đề mẫu 3",
+  "note": "Bản rút gọn, có đủ 8 dạng bài của HSK6",
+  "listening": {
+    "time": 720,
+    "parts": [
+      {
+        "type": "L1",
+        "groups": [
+          {
+            "audio": [
+              {
+                "t": "人们常说“好记性不如烂笔头”，但现代认知科学研究发现，用笔手写笔记之所以比在电脑上打字记忆效果更好，是因为手写速度较慢，迫使大脑在记录前必须对信息进行筛选、理解和概括，而不是机械地照搬原话。"
+              }
+            ],
+            "items": [
+              {
+                "o": [
+                  "电脑打字比手写记忆效果更好",
+                  "手写笔记能促使大脑深入加工信息",
+                  "记笔记时应该把老师的话一字不漏记下来",
+                  "写字速度越快记忆效果越好"
+                ],
+                "a": 1,
+                "e": "Đoạn nghe giải thích viết tay giúp não bộ phải sàng lọc, hiểu và khái quát thông tin (对信息进行筛选、理解和概括)."
+              }
+            ]
+          },
+          {
+            "audio": [
+              {
+                "t": "为了减少食物浪费，某连锁超市推出了一项新举措：每天晚上八点以后，当天未售完的新鲜蔬菜、面包和熟食都会贴上打折标签，折扣从七折到三折不等。这一做法不仅让顾客得到了实惠，也使超市的垃圾处理量减少了近一半。"
+              }
+            ],
+            "items": [
+              {
+                "o": [
+                  "超市早上八点开始打折",
+                  "打折商品主要是过期的零食",
+                  "这项措施实现了商家和顾客的双赢",
+                  "超市的垃圾处理量增加了"
+                ],
+                "a": 2,
+                "e": "Khách hàng được lợi (得到了实惠) và siêu thị giảm được gần một nửa lượng rác thực phẩm (垃圾处理量减少了近一半)."
+              }
+            ]
+          },
+          {
+            "audio": [
+              {
+                "t": "很多父母希望孩子从小就学会分享，于是在孩子不愿意把心爱的玩具借给别人时，强行把玩具拿走。专家指出，这种做法反而会让孩子产生不安全感，觉得自己的东西随时会被剥夺，从而变得更不愿意分享。"
+              }
+            ],
+            "items": [
+              {
+                "o": [
+                  "父母应该强迫孩子分享玩具",
+                  "孩子不愿分享是因为太自私",
+                  "强迫分享可能适得其反",
+                  "专家建议不要给孩子买太多玩具"
+                ],
+                "a": 2,
+                "e": "Ép buộc chia sẻ sẽ khiến trẻ mất cảm giác an toàn và càng không muốn chia sẻ (反而会让孩子……变得更不愿意分享)."
+              }
+            ]
+          },
+          {
+            "audio": [
+              {
+                "t": "在建筑设计中，有一种叫作“海绵城市”的理念。它指的是城市能够像海绵一样，在下雨时吸水、蓄水、渗水，需要时再将储存的水释放出来并加以利用。这不仅能有效缓解城市内涝，还能节约水资源。"
+              }
+            ],
+            "items": [
+              {
+                "o": [
+                  "海绵城市是指用海绵建造房屋",
+                  "海绵城市能缓解内涝并节约水资源",
+                  "这种理念只适用于干旱地区",
+                  "下雨时海绵城市会把雨水全部排进大海"
+                ],
+                "a": 1,
+                "e": "Câu cuối: 不仅能有效缓解城市内涝，还能节约水资源."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "L2",
+        "groups": [
+          {
+            "audio": [
+              {
+                "s": "女",
+                "t": "赵队长，听说你们救援队最近引入了一批智能搜救犬机器人，它们在野外救援中主要承担什么任务？"
+              },
+              {
+                "s": "男",
+                "t": "主要是协助队员进入危险区域侦察。比如地震后的废墟或者山体滑坡现场，空间狭窄且随时可能发生二次坍塌，机器狗可以代替人类和真犬先期进入，通过热成像和雷达传回生命信号。"
+              },
+              {
+                "s": "女",
+                "t": "那它们在复杂的地形中行动灵活吗？"
+              },
+              {
+                "s": "男",
+                "t": "相当灵活。它们配备了自适应平衡系统，爬楼梯、翻越碎石堆都不在话下，即使摔倒了也能自己迅速翻身站起来，而且能连续工作四个小时以上。"
+              },
+              {
+                "s": "女",
+                "t": "有了这些机器狗，以后是不是就不需要真正的搜救犬了？"
+              },
+              {
+                "s": "男",
+                "t": "不是这样的。真犬的嗅觉灵敏度是目前任何传感器都无法完全替代的，而机器狗不怕高温、毒气和疲劳。两者配合使用，才能发挥最大的救援效率。"
+              }
+            ],
+            "items": [
+              {
+                "q": "机器狗在救援中主要用来做什么？",
+                "o": [
+                  "清理倒塌的房屋",
+                  "进入危险区域侦察生命信号",
+                  "运送受伤的群众",
+                  "给救援队员送水"
+                ],
+                "a": 1,
+                "e": "协助队员进入危险区域侦察……通过热成像和雷达传回生命信号."
+              },
+              {
+                "q": "关于机器狗的性能，下列哪项正确？",
+                "o": [
+                  "摔倒后需要人工扶起",
+                  "只能在平坦的马路上行走",
+                  "能连续工作四小时以上",
+                  "非常害怕高温环境"
+                ],
+                "a": 2,
+                "e": "Đội trưởng Triệu nói: 能连续工作四小时以上; bị ngã có thể tự đứng dậy."
+              },
+              {
+                "q": "男的认为机器狗和真搜救犬的关系是怎样的？",
+                "o": [
+                  "机器狗将完全取代真犬",
+                  "真犬比机器狗更先进",
+                  "两者各有优势，需要配合使用",
+                  "机器狗主要用来训练真犬"
+                ],
+                "a": 2,
+                "e": "两者配合使用，才能发挥最大的救援效率."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "L3",
+        "groups": [
+          {
+            "audio": [
+              {
+                "t": "在古代，没有冰箱和空调，人们是如何度过炎热的夏天的呢？其实，早在两千多年前的周代，中国就已经有了专门负责储存冰块的官员，叫作“凌人”。每年冬天最冷的时候，工人们会从河里凿取厚实的冰块，运到深挖的地下冰窖中保存。冰窖的墙壁厚实，上面还覆盖着厚厚的稻草和泥土，隔热效果极好。到了第二年夏天，这些冰块被取出来，用来冰镇食物和饮料。唐代以后，随着制冰成本的降低，夏天在集市上甚至出现了卖冰饮的小贩。"
+              }
+            ],
+            "items": [
+              {
+                "q": "古代的“凌人”主要负责什么工作？",
+                "o": [
+                  "建造皇宫",
+                  "储存和管理冰块",
+                  "制作夏季服装",
+                  "测量天气温度"
+                ],
+                "a": 1,
+                "e": "专门负责储存冰块的官员，叫作“凌人”."
+              },
+              {
+                "q": "古代的冰块是怎么保存下来的？",
+                "o": [
+                  "放在高山的山洞里",
+                  "保存在隔热良好的地下冰窖中",
+                  "用特殊的药水浸泡",
+                  "存放在深水井里"
+                ],
+                "a": 1,
+                "e": "运到深挖的地下冰窖中保存……隔热效果极好."
+              },
+              {
+                "q": "这段话主要讲的是什么？",
+                "o": [
+                  "古代人如何用冰消暑",
+                  "冰箱的发展历史",
+                  "周代的官员制度",
+                  "唐代集市的繁荣景象"
+                ],
+                "a": 0,
+                "e": "Toàn đoạn nói về cách người xưa khai thác, bảo quản và dùng đá lạnh vào mùa hè."
+              }
+            ]
+          },
+          {
+            "audio": [
+              {
+                "t": "我们都有过这样的体验：刚走进一家面包店时，浓郁的麦香扑面而来，让人觉得特别香甜。可是在店里待了十几分钟后，似乎就闻不到那种香味了。这并不是面包不香了，而是我们的嗅觉发生了“嗅觉适应”。当某种气味持续刺激鼻腔里的嗅觉细胞时，神经系统会自动降低对这种气味的敏感度，以便腾出精力去察觉环境中新出现的、可能带有危险的气味，比如烟味或煤气味。从进化角度看，这是人类保护自己的一种本能机制。"
+              }
+            ],
+            "items": [
+              {
+                "q": "在面包店待久了闻不到香味，原因是什么？",
+                "o": [
+                  "店里的面包已经卖完了",
+                  "空气流通太快",
+                  "神经系统降低了对这种气味的敏感度",
+                  "鼻子受到了冷空气刺激"
+                ],
+                "a": 2,
+                "e": "神经系统会自动降低对这种气味的敏感度 (hệ thần kinh tự động giảm độ nhạy cảm với mùi đó)."
+              },
+              {
+                "q": "“嗅觉适应”对人类有什么作用？",
+                "o": [
+                  "让人更容易发现新的潜在危险",
+                  "帮助人们提高食欲",
+                  "防止鼻腔受到细菌感染",
+                  "增强人的记忆力"
+                ],
+                "a": 0,
+                "e": "以便腾出精力去察觉环境中新出现的、可能带有危险的气味."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "time": 1500,
+    "parts": [
+      {
+        "type": "R1",
+        "groups": [
+          {
+            "items": [
+              {
+                "o": [
+                  "他那幽默风趣的发言，逗得全班同学捧腹大笑。",
+                  "通过参加这次志愿者活动，使我对社会有了更深的了解。",
+                  "这部电影不仅画面精美，而且配乐也十分动听。",
+                  "良好的睡眠质量对青少年的成长发育至关重要。"
+                ],
+                "a": 1,
+                "e": "Lỗi thiếu chủ ngữ: 通过……使…… làm mất chủ ngữ của câu. Sửa: bỏ 通过 hoặc bỏ 使."
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "o": [
+                  "我们必须及时发现并解决生产过程中出现的各种问题。",
+                  "这家百年老字号依然保持着传统的手工制作工艺。",
+                  "他每天坚持跑步五公里，体重比半年前减轻了十公斤。",
+                  "参加这次国际会议的嘉宾大约有两百人左右。"
+                ],
+                "a": 3,
+                "e": "Lỗi thừa từ: 大约 và 左右 cùng nghĩa “khoảng”. Chỉ giữ một trong hai."
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "o": [
+                  "虽然天气很冷，但是大家的劳动热情依然很高。",
+                  "他的普通话说得非常标准，几乎听不出任何口音。",
+                  "老师耐心地给我们讲解了这道数学题的解题思路。",
+                  "春天的江南是一个风光秀丽的好地方。"
+                ],
+                "a": 3,
+                "e": "Lỗi chủ vị không hợp logic: 春天的江南 (Giang Nam mùa xuân - thời gian) không thể là 好地方 (nơi đẹp - địa điểm). Sửa: 江南的春天是一个美好的季节 hoặc 江南是一个风光秀丽的好地方."
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "o": [
+                  "在全体员工的共同努力下，公司顺利完成了年度销售目标。",
+                  "学习语言没有捷径可走，需要日积月累的坚持。",
+                  "她不仅成绩优异，还积极参加学校的各项文艺活动。",
+                  "能否彻底根治环境污染，关键在于政府是否采取强有力的措施，以及民众的环保意识。"
+                ],
+                "a": 3,
+                "e": "Lỗi hai mặt - một mặt: vế đầu dùng 能否 (2 mặt), vế sau 民众的环保意识 chỉ có 1 mặt. Sửa: thêm 民众的环保意识能否提高."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "R2",
+        "groups": [
+          {
+            "passage": "阅读经典文学作品，就像与古今中外的智者{1}。书中的人物命运和人生哲理，能够{2}我们的心灵，让我们在遇到困惑时获得精神上的{3}和指引。",
+            "items": [
+              {
+                "o": [
+                  "对话　滋润　慰藉",
+                  "谈话　湿润　安慰",
+                  "说话　润滑　安抚",
+                  "会话　滋养　安顿"
+                ],
+                "a": 0,
+                "e": "与智者对话 (đối thoại với bậc hiền triết), 滋润心灵 (tưới mát tâm hồn), 精神慰藉 (sự an ủi tinh thần) là cách dùng văn viết chuẩn HSK6."
+              }
+            ]
+          },
+          {
+            "passage": "城市公园的建设不能只追求视觉上的美观，更要{1}市民的实际需求。比如，老年人需要安静散步和休息的林荫道，儿童需要安全的游乐设施，而年轻人则希望有适合跑步和健身的{2}。只有兼顾不同群体的特点，公园才能真正发挥其公共服务的{3}。",
+            "items": [
+              {
+                "o": [
+                  "贴近　场所　功能",
+                  "靠近　场合　功劳",
+                  "接近　场面　功效",
+                  "挨近　场地　功绩"
+                ],
+                "a": 0,
+                "e": "贴近需求 (sát với nhu cầu), 健身场所 (nơi tập luyện), 发挥功能 (phát huy chức năng)."
+              }
+            ]
+          },
+          {
+            "passage": "在团队合作中，成员之间难免会出现意见{1}的情况。此时，最重要的是保持冷静与理智，学会站在对方的角度思考问题。通过坦诚的沟通寻找共同点，往往能化解矛盾，达成{2}，从而推动项目顺利{3}。",
+            "items": [
+              {
+                "o": [
+                  "分歧　共识　进展",
+                  "分别　常识　开展",
+                  "分裂　认识　发展",
+                  "分散　见识　伸展"
+                ],
+                "a": 0,
+                "e": "意见分歧 (bất đồng ý kiến), 达成共识 (đạt được đồng thuận), 顺利进展 (tiến triển thuận lợi)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "R3",
+        "groups": [
+          {
+            "passage": "很多人认为，只有在空闲下来、什么都不做的时候，大脑才会休息。但脑科学研究发现，{1}。\n当我们在发呆、散步或者洗澡时，大脑中一个名为“默认模式网络”的区域反而会变得异常活跃。这个网络负责整理白天的记忆、联想不同的概念，{2}。许多科学家和艺术家都有过这样的经历：在实验室或画室里苦思冥想好几天都没有头绪，{3}。\n相反，如果一个人整天不停地刷手机、看短视频，表面上是在“休闲”，实际上大脑却一直在接收大量碎片化信息，{4}。因此，每天留出十几分钟真正放空自己的时间，{5}。",
+            "options": [
+              "根本没有机会进行深度整理和休息",
+              "对激发创造力和缓解精神疲劳大有好处",
+              "大脑在看似“走神”的状态下其实正在高效运转",
+              "从而催生出意想不到的灵感",
+              "反而在散步或休息时突然想到了解决问题的办法"
+            ],
+            "items": [
+              {
+                "a": 2,
+                "e": "Chữ 但 (nhưng) mở ra ý trái ngược với quan niệm cũ: não bộ thực ra đang vận hành hiệu quả ngay cả khi trông có vẻ đang thẫn thờ (C)."
+              },
+              {
+                "a": 3,
+                "e": "Tiếp nối chức năng của mạng lưới mặc định: sắp xếp ký ức, liên tưởng khái niệm, từ đó nảy sinh cảm hứng bất ngờ (D)."
+              },
+              {
+                "a": 4,
+                "e": "Cấu trúc 苦思冥想……没有头绪，反而……: nghĩ mãi không ra, trái lại lúc đi dạo nghỉ ngơi bỗng nảy ra cách giải quyết (E)."
+              },
+              {
+                "a": 0,
+                "e": "Giải thích tác hại của việc lướt điện thoại liên tục: não tiếp nhận quá nhiều thông tin vụn vặt nên không có cơ hội nghỉ ngơi (A)."
+              },
+              {
+                "a": 1,
+                "e": "Câu kết luận nêu lợi ích của việc dành thời gian thả lỏng tâm trí mỗi ngày (B)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "R4",
+        "groups": [
+          {
+            "passage": "提到沙漠，人们脑海中浮现的往往是一望无际的黄沙和荒凉的景象。然而，在中国西北部的库布其沙漠，经过三十多年的持续治理，如今已有大面积的沙地变成了绿洲。\n治沙并非易事，早期人们采用人工挖坑种树的方式，不仅效率低，树苗的成活率也不高。后来，当地的治沙工人发明了“水冲植树法”：利用高压水枪在沙地上冲出一个一米多深的沙洞，迅速将树苗插入，再回填沙土。这种方法只需十几秒就能种好一棵树，树苗的成活率更是提高到了百分之八十五以上。\n在种树的同时，当地还发展起了“沙漠经济”。人们在沙柳、甘草等固沙植物周围养殖家禽、种植药材，并建起了光伏发电站。治沙不仅改善了当地的生态环境，还让许多牧民摆脱了贫困，走上了致富之路。",
+            "items": [
+              {
+                "q": "早期人工挖坑种树存在什么缺点？",
+                "o": [
+                  "工具太昂贵",
+                  "效率低且成活率不高",
+                  "找不到合适的树苗",
+                  "会破坏地下水"
+                ],
+                "a": 1,
+                "e": "Đoạn 2: 不仅效率低，树苗的成活率也不高."
+              },
+              {
+                "q": "“水冲植树法”的主要优势是什么？",
+                "o": [
+                  "完全不需要人工操作",
+                  "种树速度快，成活率高",
+                  "不需要任何水资源",
+                  "能让沙漠立刻变成森林"
+                ],
+                "a": 1,
+                "e": "只需十几秒就能种好一棵树，树苗的成活率更是提高到了百分之八十五以上."
+              },
+              {
+                "q": "关于库布其沙漠的治理，下列哪项正确？",
+                "o": [
+                  "只种植单一品种的树木",
+                  "导致当地牧民纷纷搬走",
+                  "实现了生态保护与经济发展的结合",
+                  "前后只用了三年时间"
+                ],
+                "a": 2,
+                "e": "Đoạn 3: 治沙不仅改善了当地的生态环境，还让许多牧民摆脱了贫困，走上了致富之路."
+              }
+            ]
+          },
+          {
+            "passage": "在商业领域，“沉没成本”是一个非常重要的概念。它指的是已经付出且不可收回的时间、金钱或精力。理性的人在做决策时，应该只考虑未来的收益和成本，而不应被沉没成本所左右。\n然而在现实生活中，很多人却常常陷入“沉没成本谬误”。比如，你花钱买了一张电影票，看了二十分钟后发现电影非常无聊，但因为舍不得已经花掉的票钱，还是硬着头皮把整部电影看完。结果，你不仅损失了票钱，还白白浪费了两个小时的宝贵时间。\n同样，在投资或职业选择中，如果发现方向明显不对，及时止损才是最明智的做法。承认过去的投入已经无法挽回，虽然在心理上有些难受，但它能防止我们继续付出更大的代价。",
+            "items": [
+              {
+                "q": "什么是“沉没成本”？",
+                "o": [
+                  "未来预计要花的钱",
+                  "已经付出且无法收回的成本",
+                  "投资获得的所有利润",
+                  "购买商品时的折扣"
+                ],
+                "a": 1,
+                "e": "Đoạn 1: 指的是已经付出且不可收回的时间、金钱或精力."
+              },
+              {
+                "q": "文章举看电影的例子是为了说明什么？",
+                "o": [
+                  "现在的电影质量越来越差",
+                  "看电影前应该先看影评",
+                  "人容易因不舍得已付出的成本而继续浪费时间",
+                  "电影院应该允许观众随时退票"
+                ],
+                "a": 2,
+                "e": "Đoạn 2 dùng ví dụ mua vé xem phim dở nhưng cố ngồi xem hết để minh họa cho 沉没成本谬误."
+              },
+              {
+                "q": "作者认为发现方向不对时应该怎么做？",
+                "o": [
+                  "坚持到底等待奇迹",
+                  "投入更多资金挽回损失",
+                  "果断放弃，及时止损",
+                  "抱怨环境不公平"
+                ],
+                "a": 2,
+                "e": "Đoạn 3: 如果发现方向明显不对，及时止损才是最明智的做法."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "writing": {
+    "readTime": 360,
+    "writeTime": 1200,
+    "target": [
+      220,
+      320
+    ],
+    "passage": "沿海的一座渔村里，住着一位名叫阿海的年轻木匠。和村里大多数年轻人去大城市打工不同，阿海从小跟着爷爷学习传统木船制作手艺，对木头有着特殊的感情。\n近年来，随着玻璃钢渔船的普及，传统的木船因为造价高、维护麻烦，几乎没有人再订做了。爷爷的老作坊渐渐荒废，堆满了积灰的木料和工具。身边的朋友都劝阿海改行，可阿海总觉得，祖辈传下来的榫卯工艺如果断在自己手里，实在太可惜了。\n一次，阿海在海边散步时，看到几个游客正拿着手机对着岸边一艘报废的老渔船拍照。他突然灵机一动：既然大木船没有市场，为什么不能把传统的造船工艺缩小，做成精致的木船模型，或者利用废弃的旧船木制作茶桌、灯具等文创家具呢？\n说干就干。阿海翻出爷爷留下的造船图纸，按比例缩小尺寸，精选耐腐蚀的旧船木，经过切割、打磨、拼接、上漆等几十道工序，制作出了第一批古帆船模型。这些模型完全采用传统的榫卯结构，不用一颗铁钉，船帆和船桨都能灵活转动。\n阿海把制作过程拍成短视频发到网上，没想到立刻吸引了大量手工爱好者的关注。他的第一批作品很快被抢购一空，甚至还有一家海洋博物馆专门向他订购了一组大型古船复原模型。如今，阿海不仅盘活了爷爷的老作坊，还招收了村里的几位年轻人当学徒，让这门古老的造船手艺以全新的方式焕发了生机。"
+  }
+};
+
+const IMPORT_TEMPLATE = {
+  title: "Đề của tôi",
+  listening: { time: 600, parts: [
+    { type: "L1", groups: [ { audio: [{ t: "Nội dung đoạn nghe bằng tiếng Trung" }], items: [ { o: ["选项A", "选项B", "选项C", "选项D"], a: 0, e: "Giải thích (không bắt buộc)" } ] } ] },
+    { type: "L2", groups: [ { audio: [{ s: "女", t: "Câu của người hỏi" }, { s: "男", t: "Câu trả lời" }], items: [ { q: "Câu hỏi được đọc sau đoạn nghe", o: ["A", "B", "C", "D"], a: 1 } ] } ] }
+  ]},
+  reading: { time: 1200, parts: [
+    { type: "R1", groups: [ { items: [ { o: ["句子A", "句子B（有语病）", "句子C", "句子D"], a: 1 } ] } ] },
+    { type: "R3", groups: [ { passage: "Đoạn văn có chỗ trống {1} và {2}.", options: ["Câu A", "Câu B", "Câu C"], items: [ { a: 2 }, { a: 0 } ] } ] },
+    { type: "R4", groups: [ { passage: "Bài đọc.", items: [ { q: "Câu hỏi", o: ["A", "B", "C", "D"], a: 3 } ] } ] }
+  ]},
+  writing: { readTime: 600, writeTime: 2100, target: [350, 450], passage: "Bài đọc cho phần viết lại." }
+};
+
+/* ======================= Meta ======================= */
+const PARTS = {
+  L1: { sec: "listening", name: "Nghe hiểu đoạn ngắn", zh: "听力 第一部分", real: 15, stem: "请选出与所听内容一致的一项。" },
+  L2: { sec: "listening", name: "Nghe phỏng vấn", zh: "听力 第二部分", real: 15 },
+  L3: { sec: "listening", name: "Nghe đoạn dài", zh: "听力 第三部分", real: 20 },
+  R1: { sec: "reading", name: "Tìm câu sai", zh: "阅读 第一部分", real: 10, stem: "请选出有语病的一项。" },
+  R2: { sec: "reading", name: "Chọn từ điền chỗ trống", zh: "阅读 第二部分", real: 10, stem: "选词填空：请选出最恰当的一组词语。" },
+  R3: { sec: "reading", name: "Chọn câu điền vào đoạn", zh: "阅读 第三部分", real: 10 },
+  R4: { sec: "reading", name: "Đọc hiểu", zh: "阅读 第四部分", real: 20 },
+  W:  { sec: "writing", name: "Viết lại", zh: "书写 缩写", real: 1 }
+};
+const PART_ORDER = ["L1", "L2", "L3", "R1", "R2", "R3", "R4", "W"];
+const SECS = {
+  listening: { name: "Nghe", zh: "听力" },
+  reading: { name: "Đọc", zh: "阅读" },
+  writing: { name: "Viết", zh: "书写" }
+};
+const LET = "ABCDE";
+const ZHNUM = ["一", "二", "三", "四", "五", "六", "七", "八"];
+
+/* ======================= Helpers ======================= */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const timeout = (p, ms) => Promise.race([Promise.resolve(p), new Promise(r => setTimeout(() => r(null), ms))]);
+const fmt = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60), x = s % 60; return `${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}`; };
+const pct = (c, t) => t ? Math.round(c / t * 100) : 0;
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
+const parse = s => { try { return JSON.parse(s); } catch (e) { return null; } };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const dateStr = t => new Date(t).toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const chars = s => (s || "").replace(/\s/g, "").length;
+
+function toast(msg) {
+  const old = $(".toast"); if (old) old.remove();
+  const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 3600);
+}
+function ask(msg, ok = "Đồng ý", cancel = "Huỷ") {
+  return new Promise(res => {
+    const bg = document.createElement("div"); bg.className = "modal-bg";
+    bg.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><p></p><div class="row"><button class="btn ghost" data-r="0">${esc(cancel)}</button><button class="btn primary" data-r="1">${esc(ok)}</button></div></div>`;
+    bg.querySelector("p").textContent = msg;
+    bg.addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b || e.target === bg) { bg.remove(); res(b ? b.dataset.r === "1" : false); } });
+    document.body.appendChild(bg); bg.querySelector('[data-r="1"]').focus();
+  });
+}
+
+/* ======================= Storage ======================= */
+const Store = {
+  mode: "local", db: null, uid: null,
+  async init() {
+    const c = window.claude; if (!c || !c.use) return;
+    try {
+      const [db, user] = await Promise.all([timeout(c.use("db"), 9000), timeout(c.use("user"), 9000)]);
+      if (db && user) { const id = await timeout(user.id(), 6000); if (id) { this.db = db; this.uid = id; this.mode = "db"; } }
+    } catch (e) { this.mode = "local"; }
+  },
+  base() { return this.db.collection("data/users/" + this.uid); },
+  col(name) { return this.base().doc(name).collection("items"); },
+  async load() {
+    if (this.mode === "db") {
+      try {
+        const [a, t, s, dk] = await timeout(Promise.all([
+          this.col("attempts").orderBy("at", "desc").limit(300).get(),
+          this.col("tests").get(),
+          this.base().doc("state").get(),
+          this.col("decks").get()
+        ]), 10000) || [];
+        if (!a) throw new Error("timeout");
+        return {
+          attempts: a.docs.map(d => parse((d.data() || {}).json)).filter(Boolean),
+          tests: t.docs.map(d => parse((d.data() || {}).json)).filter(Boolean),
+          state: s.exists ? (parse((s.data() || {}).json) || {}) : {},
+          decks: dk.docs.map(d => parse((d.data() || {}).json)).filter(Boolean)
+        };
+      } catch (e) { this.mode = "local"; }
+    }
+    return { attempts: lsGet("hsk6.attempts", []), tests: lsGet("hsk6.tests", []), state: lsGet("hsk6.state", {}), decks: lsGet("hsk6.decks", []) };
+  },
+  async saveAttempt(a) {
+    const clean = JSON.parse(JSON.stringify(a)); if (clean.writing) { delete clean.writing.grading; }
+    try {
+      if (this.mode === "db") { await this.col("attempts").doc(a.id).set({ at: a.at, json: JSON.stringify(clean) }); return; }
+    } catch (e) { toast("Không lưu được lên tài khoản, đã lưu trên trình duyệt."); }
+    const all = lsGet("hsk6.attempts", []).filter(x => x.id !== a.id); all.unshift(clean); lsSet("hsk6.attempts", all.slice(0, 300));
+  },
+  async saveState(s) {
+    try { if (this.mode === "db") { await this.base().doc("state").set({ json: JSON.stringify(s) }); return; } } catch (e) {}
+    lsSet("hsk6.state", s);
+  },
+  async saveTest(t) {
+    try { if (this.mode === "db") { await this.col("tests").doc(t.id).set({ at: Date.now(), json: JSON.stringify(t) }); return; } } catch (e) {}
+    const all = lsGet("hsk6.tests", []).filter(x => x.id !== t.id); all.push(t); lsSet("hsk6.tests", all);
+  },
+  async saveDeck(d) {
+    try { if (this.mode === "db") { await this.col("decks").doc(d.id).set({ at: Date.now(), json: JSON.stringify(d) }); return; } } catch (e) { toast("Không lưu được bộ thẻ lên tài khoản, đã lưu trên trình duyệt."); }
+    const all = lsGet("hsk6.decks", []).filter(x => x.id !== d.id); all.push(d); lsSet("hsk6.decks", all);
+  },
+  async deleteDeck(id) {
+    try { if (this.mode === "db") { await this.col("decks").doc(id).delete(); return; } } catch (e) {}
+    lsSet("hsk6.decks", lsGet("hsk6.decks", []).filter(x => x.id !== id));
+  },
+  async deleteTest(id) {
+    try { if (this.mode === "db") { await this.col("tests").doc(id).delete(); return; } } catch (e) {}
+    lsSet("hsk6.tests", lsGet("hsk6.tests", []).filter(x => x.id !== id));
+  }
+};
+
+/* ======================= Speech ======================= */
+const Speech = {
+  tts: null, token: 0, speaking: false,
+  async init() {
+    const c = window.claude;
+    if (c && c.use) { try { this.tts = await timeout(c.use("tts"), 9000); } catch (e) { this.tts = null; } }
+    if ("speechSynthesis" in window) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) {} }
+  },
+  zhVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const vs = speechSynthesis.getVoices() || [];
+    return vs.find(v => /^zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null;
+  },
+  canPlay() { return !!this.tts || !!this.zhVoice(); },
+  async play(lines) {
+    this.stop(); const my = ++this.token; this.speaking = true;
+    try {
+      if (this.tts) {
+        try {
+          await this.tts.speak(lines.map(l => ({ text: l.t, voice: l.s === "男" ? "rounded" : "airy", language: "zh-CN" })), { language: "zh-CN" });
+          return true;
+        } catch (e) {
+          if (my !== this.token) return false;
+          if (e && e.code === "not_granted") this.tts = null;
+          if (!this.zhVoice()) throw e;
+        }
+      }
+      const v = this.zhVoice(); if (!v) throw { code: "no_voice" };
+      for (const l of lines) {
+        if (my !== this.token) return false;
+        await new Promise(res => { const u = new SpeechSynthesisUtterance(l.t); u.voice = v; u.lang = v.lang; u.rate = .92; u.pitch = l.s === "男" ? .85 : 1.08; u.onend = res; u.onerror = res; speechSynthesis.speak(u); });
+      }
+      return true;
+    } finally { if (my === this.token) this.speaking = false; }
+  },
+  stop() { this.token++; this.speaking = false; try { this.tts && this.tts.stop(); } catch (e) {} try { "speechSynthesis" in window && speechSynthesis.cancel(); } catch (e) {} }
+};
+
+/* ======================= Sound Effects (Web Audio API) ======================= */
+const SFX = {
+  ctx: null,
+  enabled: lsGet("hsk6.sfx", true),
+  icon() {
+    return this.enabled
+      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`
+      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+  },
+  btn() {
+    return `<button class="sfx-btn" data-act="toggle-sfx" aria-pressed="${this.enabled}" title="${this.enabled ? "Tắt hiệu ứng âm thanh" : "Bật hiệu ứng âm thanh"}" aria-label="${this.enabled ? "Tắt hiệu ứng âm thanh" : "Bật hiệu ứng âm thanh"}">${this.icon()}</button>`;
+  },
+  toggle() {
+    this.enabled = !this.enabled;
+    lsSet("hsk6.sfx", this.enabled);
+    if (this.enabled) this.select();
+    render();
+  },
+  ensure() {
+    if (!this.enabled) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!this.ctx) this.ctx = new AC();
+    if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+    return this.ctx;
+  },
+  tone(ctx, freq, start, dur, type = "sine", vol = 0.14, endFreq = null) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, start);
+    if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, start + dur);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.linearRampToValueAtTime(vol, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + dur + 0.02);
+  },
+  select() {
+    const ctx = this.ensure(); if (!ctx) return;
+    const t = ctx.currentTime;
+    this.tone(ctx, 540, t, 0.075, "sine", 0.11, 680);
+  },
+  correct() {
+    const ctx = this.ensure(); if (!ctx) return;
+    const t = ctx.currentTime;
+    this.tone(ctx, 587.33, t, 0.14, "triangle", 0.15);        // D5
+    this.tone(ctx, 880.00, t + 0.09, 0.28, "triangle", 0.16); // A5
+  },
+  wrong() {
+    const ctx = this.ensure(); if (!ctx) return;
+    const t = ctx.currentTime;
+    this.tone(ctx, 311.13, t, 0.16, "sawtooth", 0.09, 277.18);        // Eb4 -> Db4
+    this.tone(ctx, 233.08, t + 0.13, 0.26, "sawtooth", 0.09, 207.65); // Bb3 -> Ab3
+  }
+};
+
+
+/* ======================= App state ======================= */
+const App = {
+  tests: [TEST1, TEST2, TEST3], attempts: [], state: { wrong: [] }, ready: false,
+  mode: lsGet("hsk6.mode", "exam"), view: "page", page: "home",
+  session: null, resultId: null, reviewFilter: "all", playingGroup: null, timer: null,
+  decks: [], study: null, game: null, aiBusy: null, quizDeck: null, editDeckId: null
+};
+let REG = {}, GROUPS = {};
+
+function buildRegistry() {
+  REG = {}; GROUPS = {};
+  for (const t of App.tests) {
+    for (const sec of ["listening", "reading"]) {
+      const S = t[sec]; if (!S || !Array.isArray(S.parts)) continue;
+      S.parts.forEach(p => (p.groups || []).forEach((g, gi) => {
+        const gkey = `${t.id}/${p.type}-${gi}`;
+        GROUPS[gkey] = { gkey, g, part: p.type, testId: t.id, uids: [] };
+        (g.items || []).forEach((it, ii) => {
+          const uid = `${gkey}-${ii}`;
+          REG[uid] = { uid, testId: t.id, part: p.type, sec, gkey, group: g, item: it, idx: ii };
+          GROUPS[gkey].uids.push(uid);
+        });
+      }));
+    }
+  }
+}
+const testById = id => App.tests.find(t => t.id === id);
+const optsOf = r => r.item.o || r.group.options || [];
+function countItems(t) {
+  let l = 0, r = 0;
+  for (const p of (t.listening?.parts || [])) for (const g of p.groups || []) l += (g.items || []).length;
+  for (const p of (t.reading?.parts || [])) for (const g of p.groups || []) r += (g.items || []).length;
+  return { l, r };
+}
+function sectionUids(t, sec) {
+  const out = [];
+  for (const p of (t[sec]?.parts || [])) (p.groups || []).forEach((g, gi) => (g.items || []).forEach((_, ii) => out.push(`${t.id}/${p.type}-${gi}-${ii}`)));
+  return out;
+}
+function partStats() {
+  const s = {}; PART_ORDER.forEach(k => s[k] = { c: 0, t: 0, ms: 0 });
+  for (const a of App.attempts) {
+    for (const it of a.items || []) { if (!s[it.p]) continue; s[it.p].t++; if (it.c) s[it.p].c++; s[it.p].ms += it.t || 0; }
+    const g = a.writing && a.writing.grade; if (g && typeof g.score === "number") { s.W.t++; s.W.c += g.score / 100; }
+  }
+  return s;
+}
+function weakestPart() {
+  const s = partStats(); let best = null;
+  for (const k of PART_ORDER) { if (!s[k].t) continue; const acc = s[k].c / s[k].t; if (!best || acc < best.acc) best = { k, acc }; }
+  return best;
+}
+function hasItems(part) {
+  if (part === "W") return App.tests.some(t => t.writing && t.writing.passage);
+  return Object.values(REG).some(r => r.part === part);
+}
+
+/* ======================= Sessions ======================= */
+function newSession(o) {
+  return Object.assign({ id: "s" + Date.now().toString(36), stepIdx: 0, idx: 0, answers: {}, marked: {}, time: {}, plays: {}, elapsed: 0, writing: null, startedAt: Date.now() }, o);
+}
+function wStep(t, mode) { return { key: "writing", label: "Viết", testId: t.id, readTime: t.writing.readTime || 600, writeTime: t.writing.writeTime || 2100, timed: true }; }
+function startFull(testId, sec) {
+  const t = testById(testId); if (!t) return;
+  const mode = App.mode, steps = [];
+  for (const k of ["listening", "reading"]) {
+    if (sec && sec !== k) continue;
+    const items = sectionUids(t, k); if (!items.length) continue;
+    steps.push({ key: k, label: SECS[k].name, items, time: mode === "exam" ? (t[k].time || 1800) : 0 });
+  }
+  if ((!sec || sec === "writing") && t.writing && t.writing.passage) steps.push(wStep(t, mode));
+  if (!steps.length) return toast("Đề này chưa có câu hỏi cho phần đã chọn.");
+  launch(newSession({ mode, kind: sec ? "section" : "full", title: t.title + (sec ? `, phần ${SECS[sec].name}` : ""), testId, steps }));
+}
+function startPart(part) {
+  if (part === "W") {
+    const cand = shuffle(App.tests.filter(t => t.writing && t.writing.passage))[0];
+    if (!cand) return toast("Chưa có bài viết nào trong ngân hàng đề.");
+    return launch(newSession({ mode: "practice", kind: "part", title: "Luyện Viết lại (缩写)", testId: cand.id, steps: [wStep(cand, "practice")] }));
+  }
+  const groups = shuffle(Object.values(GROUPS).filter(g => g.part === part));
+  const items = []; for (const g of groups) { if (items.length >= 10) break; items.push(...g.uids); }
+  if (!items.length) return toast("Chưa có câu hỏi cho dạng bài này.");
+  launch(newSession({ mode: "practice", kind: "part", title: "Luyện " + PARTS[part].name, steps: [{ key: "mixed", label: PARTS[part].name, items, time: 0 }] }));
+}
+function startUids(uids, title, kind) {
+  const valid = uids.filter(u => REG[u]); if (!valid.length) return toast("Không còn câu nào để luyện.");
+  valid.sort((a, b) => PART_ORDER.indexOf(REG[a].part) - PART_ORDER.indexOf(REG[b].part) || a.localeCompare(b, undefined, { numeric: true }));
+  launch(newSession({ mode: "practice", kind, title, steps: [{ key: "mixed", label: "Luyện lại", items: valid, time: 0 }] }));
+}
+function launch(s) { App.session = s; App.view = "exam"; enterStep(); saveSession(); render(); window.scrollTo(0, 0); }
+function enterStep() {
+  const s = App.session, st = s.steps[s.stepIdx]; s.elapsed = 0; s.idx = 0;
+  if (st.key === "writing" && !s.writing) s.writing = { phase: "read", elapsed: 0, title: "", text: "" };
+  startTimer();
+}
+function saveSession() { if (App.session) lsSet("hsk6.session", App.session); }
+function curStep() { return App.session.steps[App.session.stepIdx]; }
+function curUid() { const st = curStep(); return st.items ? st.items[App.session.idx] : null; }
+function numOffset() { const s = App.session; let o = 0; for (let i = 0; i < s.stepIdx; i++) o += (s.steps[i].items || []).length; return o; }
+
+function startTimer() {
+  clearInterval(App.timer);
+  App.timer = setInterval(tick, 1000);
+}
+function tick() {
+  const s = App.session; if (!s || App.view !== "exam") return;
+  const st = curStep();
+  if (st.key === "writing") {
+    const w = s.writing; w.elapsed++;
+    const lim = w.phase === "read" ? st.readTime : st.writeTime;
+    const left = lim - w.elapsed;
+    updateTimer(left, lim);
+    if (left <= 0) {
+      if (w.phase === "read") { w.phase = "write"; w.elapsed = 0; renderExam(); toast("Hết giờ đọc. Bắt đầu viết."); }
+      else if (s.mode === "exam") { submitWriting(true); return; }
+    }
+  } else {
+    s.elapsed++;
+    const u = curUid(); if (u) s.time[u] = (s.time[u] || 0) + 1000;
+    if (st.time) {
+      const left = st.time - s.elapsed; updateTimer(left, st.time);
+      if (left <= 0) { toast("Hết giờ phần này."); finishStep(true); return; }
+    } else updateTimer(null, 0, s.elapsed);
+  }
+  if (s.elapsed % 5 === 0 || (s.writing && s.writing.elapsed % 5 === 0)) saveSession();
+}
+function updateTimer(left, lim, up) {
+  const el = $("#timer"); if (!el) return;
+  if (left === null) { el.textContent = fmt(up); el.classList.remove("warn"); el.setAttribute("aria-label", "Thời gian đã làm " + fmt(up)); return; }
+  el.textContent = fmt(left); el.classList.toggle("warn", left <= Math.min(120, lim * .1));
+  el.setAttribute("aria-label", "Thời gian còn lại " + fmt(left));
+}
+
+function pick(i) {
+  const s = App.session, u = curUid(); if (!u) return;
+  const r = REG[u]; if (i >= optsOf(r).length) return;
+  if (s.mode === "practice" && s.answers[u] !== undefined) return;
+  s.answers[u] = i;
+  if (s.mode === "practice") { i === r.item.a ? SFX.correct() : SFX.wrong(); }
+  else { SFX.select(); }
+  saveSession(); renderExam();
+}
+function go(d) {
+  const s = App.session, st = curStep(); if (!st.items) return;
+  const n = s.idx + d; if (n < 0 || n >= st.items.length) return;
+  const g1 = REG[st.items[s.idx]].gkey, g2 = REG[st.items[n]].gkey;
+  if (g1 !== g2 && Speech.speaking) Speech.stop();
+  s.idx = n; saveSession(); renderExam();
+}
+function jump(n) { const s = App.session; if (REG[curUid()]?.gkey !== REG[curStep().items[n]]?.gkey) Speech.stop(); s.idx = n; saveSession(); renderExam(); }
+function toggleMark() { const s = App.session, u = curUid(); if (!u) return; if (s.marked[u]) delete s.marked[u]; else s.marked[u] = true; saveSession(); renderExam(); }
+
+async function finishStep(force) {
+  const s = App.session, st = curStep();
+  if (!force && st.items) {
+    const un = st.items.filter(u => s.answers[u] === undefined).length;
+    const last = s.stepIdx === s.steps.length - 1;
+    const msg = s.mode === "exam"
+      ? (un ? `Còn ${un} câu chưa trả lời. Nộp phần ${st.label} và ${last ? "xem kết quả" : "chuyển sang phần tiếp theo"}? Bạn sẽ không quay lại phần này được.` : `Nộp phần ${st.label}? Bạn sẽ không quay lại phần này được.`)
+      : (un ? `Còn ${un} câu chưa làm. Kết thúc và xem kết quả?` : "Kết thúc và xem kết quả?");
+    if (!(await ask(msg, s.mode === "exam" ? "Nộp phần" : "Kết thúc"))) return;
+  }
+  Speech.stop();
+  if (s.stepIdx < s.steps.length - 1) { s.stepIdx++; enterStep(); saveSession(); renderExam(); window.scrollTo(0, 0); }
+  else finishSession();
+}
+async function submitWriting(force) {
+  const s = App.session;
+  if (!force) {
+    const n = chars(s.writing.text);
+    const st = curStep(); const tgt = (testById(st.testId)?.writing?.target) || [];
+    const msg = n < 30 ? `Bài viết mới có ${n} chữ. Vẫn nộp?` : `Nộp bài viết (${n} chữ) để chấm?`;
+    if (!(await ask(msg, "Nộp bài viết"))) return;
+  }
+  if (s.stepIdx < s.steps.length - 1) { s.stepIdx++; enterStep(); renderExam(); }
+  else finishSession();
+}
+
+async function finishSession() {
+  const s = App.session; clearInterval(App.timer); Speech.stop();
+  const items = [], secs = {};
+  for (const st of s.steps) {
+    if (!st.items) continue;
+    for (const u of st.items) {
+      const r = REG[u]; if (!r) continue;
+      const ans = s.answers[u]; const c = ans !== undefined && ans === r.item.a;
+      items.push({ u, p: r.part, c, a: ans === undefined ? null : ans, t: s.time[u] || 0, m: !!s.marked[u] });
+    }
+  }
+  const scoreSecs = s.kind === "full" || s.kind === "section";
+  for (const st of s.steps) {
+    if (st.key === "listening" || st.key === "reading") {
+      const its = items.filter(i => REG[i.u] && REG[i.u].sec === st.key);
+      const c = its.filter(i => i.c).length;
+      secs[st.key] = { c, t: its.length, score: pct(c, its.length) };
+    }
+    if (st.key === "writing") secs.writing = { score: null };
+  }
+  const wStepObj = s.steps.find(x => x.key === "writing");
+  const a = {
+    id: "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    at: Date.now(), mode: s.mode, kind: s.kind, title: s.title, testId: s.testId || null,
+    duration: Math.round((Date.now() - s.startedAt) / 1000), items,
+    sections: scoreSecs ? secs : {},
+    writing: wStepObj ? { testId: wStepObj.testId, title: s.writing?.title || "", text: s.writing?.text || "", chars: chars(s.writing?.text), grade: null } : null
+  };
+  computeTotal(a);
+  // notebook
+  const map = new Map((App.state.wrong || []).map(w => [w.u, w]));
+  for (const it of items) {
+    if (it.c) map.delete(it.u);
+    else if (it.a !== null || s.mode === "exam") { const w = map.get(it.u) || { u: it.u, n: 0 }; w.n++; w.at = a.at; map.set(it.u, w); }
+  }
+  App.state.wrong = [...map.values()];
+  App.attempts.unshift(a);
+  App.session = null; lsDel("hsk6.session");
+  App.view = "result"; App.resultId = a.id; App.reviewFilter = "all";
+  render(); window.scrollTo(0, 0);
+  await Promise.all([Store.saveAttempt(a), Store.saveState(App.state)]);
+  if (a.writing && a.writing.chars > 0) gradeWriting(a);
+}
+function computeTotal(a) {
+  if (a.kind !== "full") { a.total = null; return; }
+  const s = a.sections; let sum = 0, all = true;
+  for (const k of ["listening", "reading", "writing"]) { if (!s[k]) continue; if (typeof s[k].score === "number") sum += s[k].score; else all = false; }
+  a.total = sum; a.totalComplete = all;
+  a.totalMax = ["listening", "reading", "writing"].filter(k => s[k]).length * 100;
+}
+
+/* ======================= AI writing grading ======================= */
+async function gradeWriting(a) {
+  const w = a.writing; if (!w || w.grading) return;
+  const t = testById(w.testId);
+  if (!t || !t.writing) { w.gradeError = "missing"; render(); return; }
+  w.grading = true; w.gradeError = null; if (App.view === "result" && App.resultId === a.id) render();
+  let sample = null;
+  try { sample = window.claude && window.claude.use ? await timeout(window.claude.use("sample"), 9000) : null; } catch (e) { sample = null; }
+  if (!sample) { w.grading = false; w.gradeError = "unavailable"; render(); return; }
+  const tgt = t.writing.target || [350, 450];
+  const prompt = `Bạn là giám khảo chấm phần 书写 (缩写, viết lại tóm tắt) của kỳ thi HSK cấp 6.
+Thí sinh đọc bài gốc dưới đây trong thời gian giới hạn, không được ghi chép, sau đó viết lại bằng tiếng Trung: tự đặt tiêu đề, chỉ thuật lại nội dung, không thêm quan điểm cá nhân. Độ dài mong muốn cho bài này: khoảng ${tgt[0]}–${tgt[1]} chữ.
+
+BÀI GỐC:
+${t.writing.passage}
+
+BÀI CỦA THÍ SINH:
+Tiêu đề: ${w.title || "(không có tiêu đề)"}
+Số chữ (không tính khoảng trắng): ${w.chars}
+Nội dung:
+${w.text}
+
+Chấm theo thang 100 với 4 tiêu chí:
+1. "Nội dung" tối đa 40: giữ đủ các tình tiết chính theo đúng trình tự, không bịa thêm, không chép nguyên văn dài.
+2. "Bố cục và mạch lạc" tối đa 20: có mở, diễn biến, kết; liên kết câu hợp lý.
+3. "Ngôn ngữ" tối đa 30: ngữ pháp, từ vựng phù hợp trình độ HSK6, chữ Hán đúng.
+4. "Trình bày" tối đa 10: có tiêu đề phù hợp, độ dài đạt yêu cầu, dấu câu đúng.
+Nếu bài trống, quá ngắn hoặc lạc đề thì cho điểm thấp tương ứng. "score" phải bằng tổng điểm 4 tiêu chí.
+
+Chỉ trả về JSON, không kèm chữ nào khác, đúng cấu trúc:
+{"score":0,"criteria":[{"name":"Nội dung","score":0,"max":40,"comment":"..."},{"name":"Bố cục và mạch lạc","score":0,"max":20,"comment":"..."},{"name":"Ngôn ngữ","score":0,"max":30,"comment":"..."},{"name":"Trình bày","score":0,"max":10,"comment":"..."}],"missing":["tình tiết chính bị thiếu, viết bằng tiếng Việt"],"corrections":[{"original":"câu gốc của thí sinh","fixed":"câu đã sửa","why":"giải thích ngắn bằng tiếng Việt"}],"summary":"nhận xét chung 2-3 câu bằng tiếng Việt, kèm 1 gợi ý cụ thể để lần sau tốt hơn"}
+Nhận xét viết bằng tiếng Việt. Tối đa 5 mục trong "corrections", trích đúng câu tiếng Trung của thí sinh.`;
+  try {
+    const g = await sample.json(prompt, { modelTier: "default" });
+    const crit = Array.isArray(g.criteria) ? g.criteria.slice(0, 6).map(c => {
+      const max = Number(c.max) || 0; let sc = Number(c.score) || 0; sc = Math.max(0, Math.min(max || 100, sc));
+      return { name: String(c.name || ""), score: sc, max, comment: String(c.comment || "") };
+    }) : [];
+    let score = crit.length ? crit.reduce((x, c) => x + c.score, 0) : Number(g.score) || 0;
+    score = Math.max(0, Math.min(100, Math.round(score)));
+    w.grade = {
+      score, criteria: crit,
+      missing: Array.isArray(g.missing) ? g.missing.slice(0, 6).map(String) : [],
+      corrections: Array.isArray(g.corrections) ? g.corrections.slice(0, 5).map(c => ({ original: String(c.original || ""), fixed: String(c.fixed || ""), why: String(c.why || "") })) : [],
+      summary: String(g.summary || "")
+    };
+    if (a.sections && a.sections.writing) a.sections.writing.score = score;
+    computeTotal(a);
+    w.grading = false;
+    await Store.saveAttempt(a);
+  } catch (e) {
+    w.grading = false;
+    w.gradeError = e && e.code === "not_granted" ? "not_granted" : e && e.code === "rate_limited" ? "rate_limited" : "error";
+  }
+  if (App.view === "result" && App.resultId === a.id) render(); else if (App.view === "page") render();
+}
+
+/* ======================= Rendering: nav & pages ======================= */
+function renderNav() {
+  const nav = $("#nav");
+  if (["exam", "study", "game"].includes(App.view)) { nav.hidden = true; return; }
+  nav.hidden = false;
+  const n = (App.state.wrong || []).filter(w => REG[w.u]).length;
+  const cur = App.view === "page" ? App.page : "";
+  const L = (h, label, extra = "") => `<a href="#${h}" data-act="nav" data-href="${h}" ${cur === h ? 'aria-current="page"' : ""}>${label}${extra}</a>`;
+  nav.innerHTML = `<div class="wrap">
+    <a class="brand" href="#home" data-act="nav" data-href="home"><span class="cell" aria-hidden="true"><span>六</span></span><span class="bname">Phòng thi HSK6</span></a>
+    <nav class="navlinks" aria-label="Điều hướng">
+      ${L("home", "Trang chủ")}${L("progress", "Tiến độ")}${L("notebook", "Sổ câu sai", n ? `<span class="badge">${n}</span>` : "")}${L("flashcards", "Flashcard")}${L("quiz", "Quiz")}${L("import", "Nhập đề")}
+    </nav>${SFX.btn()}</div>`;
+}
+
+function render() {
+  renderNav();
+  const app = $("#app");
+  if (App.view === "exam" && App.session) return renderExam();
+  if (App.view === "result") { app.innerHTML = renderResult(); return; }
+  if (App.view === "study" && App.study) { app.innerHTML = renderStudy(); return; }
+  if (App.view === "game" && App.game) { app.innerHTML = renderGame(); gameTick(); return; }
+  if (App.view === "deckedit") { app.innerHTML = renderDeckEdit(); return; }
+  const p = App.page;
+  app.innerHTML = p === "progress" ? renderProgress() : p === "notebook" ? renderNotebook() : p === "import" ? renderImport() : p === "flashcards" ? renderFlashcards() : p === "quiz" ? renderQuiz() : renderHome();
+}
+
+function renderHome() {
+  const saved = lsGet("hsk6.session", null);
+  const ps = partStats(), weak = weakestPart();
+  const modeBtn = (m, l) => `<button data-act="mode" data-mode="${m}" aria-pressed="${App.mode === m}">${l}</button>`;
+  const tests = App.tests.map(t => {
+    const n = countItems(t);
+    const bits = [n.l ? `${n.l} câu nghe` : "", n.r ? `${n.r} câu đọc` : "", t.writing ? "1 bài viết" : ""].filter(Boolean).join(", ");
+    return `<div class="test-row">
+      <div><h3>${esc(t.title)}</h3><p>${esc(bits)}${t.note ? `. ${esc(t.note)}` : ""}${t.custom ? ". Đề bạn nhập" : ""}</p></div>
+      <div class="test-actions">
+        <button class="btn primary" data-act="full" data-test="${esc(t.id)}">${App.mode === "exam" ? "Thi thử cả đề" : "Luyện cả đề"}</button>
+        ${n.l ? `<button class="btn ghost sm" data-act="sec" data-test="${esc(t.id)}" data-sec="listening">Chỉ Nghe</button>` : ""}
+        ${n.r ? `<button class="btn ghost sm" data-act="sec" data-test="${esc(t.id)}" data-sec="reading">Chỉ Đọc</button>` : ""}
+        ${t.writing ? `<button class="btn ghost sm" data-act="sec" data-test="${esc(t.id)}" data-sec="writing">Chỉ Viết</button>` : ""}
+      </div></div>`;
+  }).join("");
+  const parts = PART_ORDER.map(k => {
+    const st = ps[k], acc = st.t ? Math.round(st.c / st.t * 100) : null, has = hasItems(k);
+    const cls = acc === null ? "" : acc < 50 ? "low" : acc < 75 ? "mid" : "";
+    return `<div class="part-row">
+      <div><h3>${esc(PARTS[k].name)} <span class="han">${PARTS[k].zh}</span></h3></div>
+      <div class="barbox">${acc === null ? `<div class="acc">Chưa làm</div>` : `<div class="bar ${cls}"><i style="width:${acc}%"></i></div><div class="acc">${k === "W" ? `Điểm TB ${acc}/100` : `Đúng ${acc}% của ${st.t} câu`}</div>`}</div>
+      <button class="btn ghost sm" data-act="part" data-part="${k}" ${has ? "" : "disabled"}>Luyện</button>
+    </div>`;
+  }).join("");
+  return `
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1>Luyện HSK6 như đang ngồi trong phòng thi.</h1>
+      <p class="lead">Đề soạn theo đúng cấu trúc ba phần nghe, đọc, viết của HSK6. Chấm điểm ngay khi nộp, chấm bài viết bằng AI, và tự gom những câu bạn làm sai để luyện lại cho đến khi đúng.</p>
+      <div class="ctas">
+        <button class="btn primary" data-act="full" data-test="${TEST1.id}">${App.mode === "exam" ? "Thi thử Đề mẫu 1" : "Luyện Đề mẫu 1"}</button>
+        <a class="btn ghost" href="#luyen" data-act="scroll" data-target="luyen">Luyện theo dạng bài</a>
+      </div>
+      ${saved && saved.steps ? `<div class="resume"><div><strong>Bạn đang làm dở: ${esc(saved.title)}</strong><div class="small muted">Phần ${esc(saved.steps[saved.stepIdx]?.label || "")}, đã lưu tự động.</div></div><div style="display:flex;gap:8px"><button class="btn primary sm" data-act="resume">Làm tiếp</button><button class="btn quiet sm" data-act="discard">Bỏ bài này</button></div></div>` : ""}
+    </div>
+    <div>
+      <div class="hero-cells" aria-hidden="true"><span class="cell"><span>六</span></span><span class="cell"><span>级</span></span></div>
+      <p class="hero-caption">六级 (lục cấp): HSK cấp 6, cấp cao nhất của HSK 2.0</p>
+    </div>
+  </div></section>
+
+  <section class="sec" id="cau-truc"><div class="wrap">
+    <div class="sec-head"><div><h2>Bài thi HSK6 gồm những gì</h2><p class="intro">Thi thật có 101 câu trong khoảng 140 phút, chấm thang 300 điểm, đạt từ 180 điểm. Mỗi phần 100 điểm.</p></div></div>
+    <table class="struct2">
+      <thead><tr><th scope="col">Phần</th><th scope="col">Dạng bài</th><th scope="col" class="num">Số câu</th></tr></thead>
+      <tbody>
+        <tr class="sec-row"><th colspan="3" scope="rowgroup"><div class="sec-title"><span class="han">听力</span><span class="vn">Nghe</span><span class="sec-facts"><span>50 câu</span><span>Khoảng 35 phút</span><span>100 điểm</span></span></div><span class="sec-note">Mỗi đoạn chỉ được nghe một lần.</span></th></tr>
+        <tr><td class="pn">1</td><td>Chọn câu khớp với nội dung đoạn nghe ngắn<span class="zh han">第一部分</span></td><td class="num">15</td></tr>
+        <tr><td class="pn">2</td><td>Nghe phỏng vấn, trả lời câu hỏi<span class="zh han">第二部分</span></td><td class="num">15</td></tr>
+        <tr><td class="pn">3</td><td>Nghe đoạn dài, trả lời câu hỏi<span class="zh han">第三部分</span></td><td class="num">20</td></tr>
+      </tbody>
+      <tbody>
+        <tr class="sec-row"><th colspan="3" scope="rowgroup"><div class="sec-title"><span class="han">阅读</span><span class="vn">Đọc</span><span class="sec-facts"><span>50 câu</span><span>50 phút</span><span>100 điểm</span></span></div></th></tr>
+        <tr><td class="pn">1</td><td>Tìm câu có lỗi sai (病句)<span class="zh han">第一部分</span></td><td class="num">10</td></tr>
+        <tr><td class="pn">2</td><td>Chọn bộ từ điền vào chỗ trống<span class="zh han">第二部分</span></td><td class="num">10</td></tr>
+        <tr><td class="pn">3</td><td>Chọn câu điền vào đoạn văn<span class="zh han">第三部分</span></td><td class="num">10</td></tr>
+        <tr><td class="pn">4</td><td>Đọc hiểu, trả lời câu hỏi<span class="zh han">第四部分</span></td><td class="num">20</td></tr>
+      </tbody>
+      <tbody>
+        <tr class="sec-row"><th colspan="3" scope="rowgroup"><div class="sec-title"><span class="han">书写</span><span class="vn">Viết</span><span class="sec-facts"><span>1 bài</span><span>45 phút</span><span>100 điểm</span></span></div><span class="sec-note">10 phút đọc, 35 phút viết.</span></th></tr>
+        <tr><td class="pn">1</td><td>Đọc bài khoảng 1000 chữ (không được ghi chép), rồi viết lại khoảng 400 chữ, tự đặt tiêu đề<span class="zh han">缩写</span></td><td class="num">1</td></tr>
+      </tbody>
+      <tfoot><tr><td></td><td>Tổng cộng: khoảng 140 phút, 300 điểm, đạt từ 180</td><td class="num">101</td></tr></tfoot>
+    </table>
+  </div></section>
+
+  <section class="sec" id="de"><div class="wrap">
+    <div class="sec-head">
+      <div><h2>Chọn đề</h2><p class="intro">Thi thử: tính giờ từng phần như thi thật, chỉ xem đáp án khi nộp. Luyện tập: không tính giờ, biết đúng sai và lời giải ngay sau mỗi câu.</p></div>
+      <div class="mode-switch" role="group" aria-label="Chế độ làm bài">${modeBtn("exam", "Thi thử")}${modeBtn("practice", "Luyện tập")}</div>
+    </div>
+    <div class="test-list">${tests}</div>
+    <p class="note">Muốn thêm đề? <a href="#import" data-act="nav" data-href="import">Nhập đề của bạn</a> theo mẫu JSON.</p>
+  </div></section>
+
+  <section class="sec" id="luyen"><div class="wrap">
+    <div class="sec-head"><div><h2>Luyện theo dạng bài</h2><p class="intro">Mỗi lượt khoảng 10 câu, lấy từ mọi đề trong ngân hàng. Thanh màu cho biết tỉ lệ đúng của bạn ở từng dạng.</p></div></div>
+    ${weak ? `<div class="weak-callout"><div><strong>Dạng bạn yếu nhất: ${esc(PARTS[weak.k].name)}</strong><div class="small muted">${weak.k === "W" ? `Điểm trung bình ${Math.round(weak.acc * 100)}/100` : `Đúng ${Math.round(weak.acc * 100)}%`}. Luyện tập trung vào dạng này sẽ kéo điểm lên nhanh nhất.</div></div><button class="btn primary" data-act="part" data-part="${weak.k}">Luyện dạng này</button></div>` : ""}
+    <div class="parts">${parts}</div>
+  </div></section>
+
+  <section class="sec" id="on-tap"><div class="wrap">
+    <div class="sec-head"><div><h2>Ôn từ vựng và chơi quiz</h2><p class="intro">Từ vựng gặp trong đề được gom thành flashcard để ôn theo lịch. Khi đã quen mặt chữ, thử sức với quiz tính giờ, một mình hoặc mở phòng cho cả lớp cùng chơi.</p></div></div>
+    <div class="inline"><a class="btn primary" href="#flashcards" data-act="nav" data-href="flashcards">Mở Flashcard</a><a class="btn ghost" href="#quiz" data-act="nav" data-href="quiz">Chơi Quiz</a></div>
+  </div></section>
+
+  <footer><div class="wrap">Câu hỏi trong Đề mẫu 1, 2, 3 được soạn mới theo cấu trúc và dạng bài của HSK6. Phần nghe dùng giọng đọc máy; nếu thiết bị không đọc được tiếng Trung, lời thoại sẽ hiện ra để bạn đọc thay. ${Store.mode === "db" ? "Tiến độ được lưu theo tài khoản của bạn." : "Tiến độ đang lưu trên trình duyệt này."}</div></footer>`;
+}
+
+function chartSvg(list) {
+  const W = 680, H = 240, L = 36, R = 64, T = 16, B = 30;
+  const n = list.length; if (!n) return "";
+  const x = i => n === 1 ? L + (W - L - R) / 2 : L + i * (W - L - R) / (n - 1);
+  const y = v => T + (100 - v) * (H - T - B) / 100;
+  const series = [
+    { k: "listening", label: "Nghe", color: "var(--jade)", dash: "" },
+    { k: "reading", label: "Đọc", color: "var(--ochre)", dash: "6 4" },
+    { k: "writing", label: "Viết", color: "var(--red)", dash: "2 4" }
+  ];
+  let g = "";
+  [0, 25, 50, 75, 100].forEach(v => { g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; });
+  g += `<line x1="${L}" x2="${W - R}" y1="${y(60)}" y2="${y(60)}" stroke="var(--ink-2)" stroke-dasharray="3 3"/><text x="${W - R + 6}" y="${y(60) + 4}">Mức đạt</text>`;
+  list.forEach((a, i) => { if (n <= 12 || i % Math.ceil(n / 12) === 0) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${i + 1}</text>`; });
+  for (const s of series) {
+    const pts = list.map((a, i) => { const v = a.sections?.[s.k]?.score; return typeof v === "number" ? [x(i), y(v)] : null; }).filter(Boolean);
+    if (!pts.length) continue;
+    g += `<polyline fill="none" stroke="${s.color}" stroke-width="2.5" stroke-dasharray="${s.dash}" points="${pts.map(p => p.join(",")).join(" ")}"/>`;
+    g += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${s.color}"/>`).join("");
+    const lp = pts[pts.length - 1]; g += `<text x="${Math.min(lp[0] + 8, W - R + 6)}" y="${lp[1] + 4}" style="fill:${s.color};font-weight:600">${s.label}</text>`;
+  }
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Điểm từng phần qua các lần thi thử">${g}</svg>`;
+}
+
+function renderProgress() {
+  if (!App.ready) return `<section class="page"><div class="wrap"><h1>Tiến độ</h1><p class="intro"><span class="spinner"></span>Đang tải dữ liệu…</p></div></section>`;
+  const at = App.attempts;
+  if (!at.length) return `<section class="page"><div class="wrap"><h1>Tiến độ</h1><div class="empty"><p>Chưa có lượt làm bài nào. Làm một đề thi thử để có điểm xuất phát, sau đó biểu đồ và bản đồ điểm yếu sẽ hiện ở đây.</p><button class="btn primary" data-act="full" data-test="${TEST1.id}">Thi thử Đề mẫu 1</button></div></div></section>`;
+  const allItems = at.flatMap(a => a.items || []);
+  const acc = pct(allItems.filter(i => i.c).length, allItems.length);
+  const fulls = at.filter(a => a.kind === "full" && typeof a.total === "number");
+  const lastFull = fulls[0];
+  const totalTime = at.reduce((s, a) => s + (a.duration || 0), 0);
+  const chartList = at.filter(a => a.kind === "full" || a.kind === "section").slice().reverse();
+  const ps = partStats();
+  const rows = PART_ORDER.filter(k => ps[k].t).map(k => ({ k, acc: ps[k].c / ps[k].t, t: ps[k].t, ms: ps[k].ms })).sort((a, b) => a.acc - b.acc);
+  return `<section class="page"><div class="wrap">
+    <h1>Tiến độ</h1><p class="intro">Theo dõi điểm qua từng lần làm và biết dạng bài nào đang kéo điểm xuống.</p>
+    <div class="stats">
+      <div class="stat"><b>${at.length}</b><span>lượt làm bài</span></div>
+      <div class="stat"><b>${allItems.length}</b><span>câu đã trả lời</span></div>
+      <div class="stat"><b>${acc}%</b><span>tỉ lệ đúng chung</span></div>
+      <div class="stat"><b>${lastFull ? `${lastFull.total}<small style="font-size:16px;color:var(--ink-2)">/${lastFull.totalMax}</small>` : "–"}</b><span>${lastFull ? "điểm thi thử gần nhất" : "chưa thi thử cả đề"}</span></div>
+    </div>
+    <div class="panel"><h2>Điểm từng phần qua các lần thi</h2>
+      ${chartList.length ? chartSvg(chartList) + `<p class="note">Mỗi điểm trên trục ngang là một lần thi thử cả đề hoặc một phần. Đường nét đứt là mức 60/100, tương đương ngưỡng đạt 180/300.</p>` : `<p class="muted">Biểu đồ hiện khi bạn thi thử cả đề hoặc từng phần.</p>`}
+    </div>
+    <div class="panel"><h2>Bản đồ điểm yếu</h2>
+      <table class="acc-t"><thead><tr><th>Dạng bài</th><th>Đã làm</th><th>Tỉ lệ đúng</th><th>TB mỗi câu</th><th></th></tr></thead><tbody>
+      ${rows.map(r => { const p = Math.round(r.acc * 100), cls = p < 50 ? "low" : p < 75 ? "mid" : ""; return `<tr><td><b>${esc(PARTS[r.k].name)}</b><div class="small muted han">${PARTS[r.k].zh}</div></td><td>${r.k === "W" ? `${r.t} bài` : `${r.t} câu`}</td><td class="barcell"><div class="bar ${cls}"><i style="width:${p}%"></i></div><div class="acc">${r.k === "W" ? `${p}/100` : p + "%"}</div></td><td class="small">${r.k === "W" ? "–" : Math.round(r.ms / r.t / 1000) + " giây"}</td><td><button class="btn ghost sm" data-act="part" data-part="${r.k}">Luyện</button></td></tr>`; }).join("")}
+      </tbody></table>
+    </div>
+    <div class="panel"><h2>Lịch sử làm bài</h2><div class="hist">
+      ${at.slice(0, 60).map(a => {
+        const c = (a.items || []).filter(i => i.c).length, t = (a.items || []).length;
+        const sum = a.kind === "full" && typeof a.total === "number" ? `${a.total}/${a.totalMax} điểm` : t ? `${c}/${t} câu đúng` : a.writing?.grade ? `Viết ${a.writing.grade.score}/100` : "Bài viết";
+        return `<div class="hist-row"><div class="hdate small muted">${dateStr(a.at)}</div><div><b>${esc(a.title)}</b> <span class="tag ${a.mode === "exam" ? "" : "ochre"}">${a.mode === "exam" ? "Thi thử" : "Luyện tập"}</span></div><div class="small">${esc(sum)}</div><button class="btn ghost sm" data-act="open-result" data-id="${esc(a.id)}">Xem lại</button></div>`;
+      }).join("")}
+    </div></div>
+    <p class="note">Thời gian luyện tổng cộng: ${Math.round(totalTime / 60)} phút.</p>
+  </div></section>`;
+}
+
+function previewOf(r) {
+  if (r.item.q) return r.item.q;
+  if (r.part === "R3") return `${PARTS.R3.name}: chỗ trống (${r.idx + 1})`;
+  if (r.part === "R2") return (r.group.passage || "").replace(/\{\d+\}/g, "____").slice(0, 60) + "…";
+  if (r.part === "L1") return (r.group.audio?.[0]?.t || "").slice(0, 40) + "…";
+  return optsOf(r)[0] || "";
+}
+function renderNotebook() {
+  if (!App.ready) return `<section class="page"><div class="wrap"><h1>Sổ câu sai</h1><p class="intro"><span class="spinner"></span>Đang tải dữ liệu…</p></div></section>`;
+  const list = (App.state.wrong || []).filter(w => REG[w.u]);
+  if (!list.length) return `<section class="page"><div class="wrap"><h1>Sổ câu sai</h1><div class="empty"><p>Sổ đang trống. Câu nào bạn làm sai sẽ tự vào đây, và tự rời đi khi bạn làm lại đúng.</p><a class="btn primary" href="#home" data-act="nav" data-href="home">Về trang chủ chọn đề</a></div></div></section>`;
+  const byPart = {}; list.forEach(w => { const p = REG[w.u].part; (byPart[p] = byPart[p] || []).push(w); });
+  return `<section class="page"><div class="wrap">
+    <div class="sec-head"><div><h1>Sổ câu sai</h1><p class="intro">${list.length} câu đang chờ bạn làm lại. Làm đúng một lần là câu đó được gạch khỏi sổ.</p></div>
+    <button class="btn primary" data-act="nb-all">Làm lại tất cả (${list.length})</button></div>
+    ${PART_ORDER.filter(p => byPart[p]).map(p => `<div class="panel"><div class="sec-head" style="margin-bottom:8px"><h2 style="margin:0">${esc(PARTS[p].name)} <span class="han muted" style="font-size:15px;font-weight:400">${PARTS[p].zh}</span></h2><button class="btn ghost sm" data-act="nb-part" data-part="${p}">Làm lại ${byPart[p].length} câu</button></div>
+      <div class="hist">${byPart[p].sort((a, b) => b.n - a.n).map(w => `<div class="hist-row" style="grid-template-columns:1fr auto"><div class="han">${esc(previewOf(REG[w.u]))}</div><span class="tag red">Sai ${w.n} lần</span></div>`).join("")}</div></div>`).join("")}
+  </div></section>`;
+}
+
+function renderImport() {
+  const custom = App.tests.filter(t => t.custom);
+  return `<section class="page"><div class="wrap">
+    <h1>Nhập đề</h1>
+    <p class="intro">Dán đề theo cấu trúc JSON bên dưới. Có thể chỉ nhập một phần (ví dụ chỉ Đọc). Các dạng bài dùng mã: L1, L2, L3 cho Nghe; R1, R2, R3, R4 cho Đọc. Trong mỗi câu, "o" là các lựa chọn, "a" là vị trí đáp án đúng tính từ 0, "e" là lời giải (không bắt buộc). Với R2 và R3, đánh dấu chỗ trống trong đoạn văn bằng {1}, {2}…; R3 dùng chung danh sách "options" cho cả đoạn.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 12px">
+      <button class="btn ghost sm" data-act="tpl">Điền mẫu JSON</button>
+      <button class="btn ghost sm" data-act="copy-tpl">Chép mẫu vào bộ nhớ tạm</button>
+    </div>
+    <label for="json" class="small muted">Nội dung đề</label>
+    <textarea id="json" class="json" spellcheck="false" placeholder='{"title": "Đề của tôi", "reading": {...}}'></textarea>
+    <div id="import-errs"></div>
+    <div style="margin-top:12px"><button class="btn primary" data-act="import">Kiểm tra và thêm đề</button></div>
+    <div class="panel"><h2>Đề bạn đã nhập</h2>
+      ${custom.length ? `<div class="hist">${custom.map(t => { const n = countItems(t); return `<div class="hist-row" style="grid-template-columns:1fr auto auto"><div><b>${esc(t.title)}</b><div class="small muted">${n.l} câu nghe, ${n.r} câu đọc${t.writing ? ", 1 bài viết" : ""}</div></div><button class="btn ghost sm" data-act="full" data-test="${esc(t.id)}">Làm đề</button><button class="btn quiet sm danger" data-act="del-test" data-test="${esc(t.id)}">Xoá</button></div>`; }).join("")}</div>` : `<p class="muted">Chưa có đề nào.</p>`}
+    </div>
+  </div></section>`;
+}
+function validateTest(t) {
+  const e = [];
+  if (!t || typeof t !== "object" || Array.isArray(t)) return ["Nội dung phải là một đối tượng JSON."];
+  if (!t.title || typeof t.title !== "string") e.push('Thiếu "title".');
+  if (!t.listening && !t.reading && !t.writing) e.push("Đề cần ít nhất một phần: listening, reading hoặc writing.");
+  for (const sec of ["listening", "reading"]) {
+    const S = t[sec]; if (!S) continue;
+    if (!Array.isArray(S.parts)) { e.push(`${sec}.parts phải là một mảng.`); continue; }
+    S.parts.forEach((p, pi) => {
+      const where = `${sec}.parts[${pi}]`;
+      if (!PARTS[p.type] || PARTS[p.type].sec !== sec) e.push(`${where}: "type" phải là ${sec === "listening" ? "L1, L2 hoặc L3" : "R1, R2, R3 hoặc R4"}.`);
+      if (!Array.isArray(p.groups) || !p.groups.length) { e.push(`${where}: cần "groups" có ít nhất một nhóm.`); return; }
+      p.groups.forEach((g, gi) => {
+        const gw = `${where}.groups[${gi}]`;
+        if (sec === "listening" && (!Array.isArray(g.audio) || !g.audio.every(l => l && typeof l.t === "string"))) e.push(`${gw}: cần "audio" là mảng các dòng {"t": "..."}.`);
+        if (!Array.isArray(g.items) || !g.items.length) { e.push(`${gw}: cần "items".`); return; }
+        g.items.forEach((it, ii) => {
+          const o = it.o || g.options;
+          if (!Array.isArray(o) || o.length < 2 || o.length > 5) e.push(`${gw}.items[${ii}]: cần 2 đến 5 lựa chọn trong "o" (hoặc "options" của nhóm).`);
+          else if (!Number.isInteger(it.a) || it.a < 0 || it.a >= o.length) e.push(`${gw}.items[${ii}]: "a" phải là số từ 0 đến ${o.length - 1}.`);
+        });
+      });
+    });
+  }
+  if (t.writing && (typeof t.writing.passage !== "string" || !t.writing.passage.trim())) e.push('writing cần "passage".');
+  return e.slice(0, 10);
+}
+
+/* ======================= Rendering: exam ======================= */
+const ICON_PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>`;
+const ICON_STOP = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>`;
+
+function audioLines(r) {
+  const lines = (r.group.audio || []).map(l => ({ s: l.s, t: l.t }));
+  const qs = r.group.items.filter(i => i.q);
+  if (qs.length) r.group.items.forEach((it, i) => { if (it.q) lines.push({ t: `问题${ZHNUM[i] || i + 1}：${it.q}` }); });
+  return lines;
+}
+function transcriptHtml(r) {
+  return `<div class="tx-body">${(r.group.audio || []).map(l => `<p>${l.s ? `<span class="sp">${esc(l.s)}</span>` : ""}${esc(l.t)}</p>`).join("")}</div>`;
+}
+function passageHtml(text, cur) {
+  return esc(text).split(/\n+/).map(p => `<p>${p.replace(/\{(\d+)\}/g, (m, n) => `<span class="blank${String(cur) === n ? " cur" : ""}">（${n}）</span>`)}</p>`).join("");
+}
+
+function renderExam() {
+  const s = App.session, st = curStep(), app = $("#app"); renderNav();
+  const stepTag = s.steps.length > 1 ? `<span class="small muted" style="white-space:nowrap">Phần ${s.stepIdx + 1}/${s.steps.length}</span>` : "";
+  const top = `<div class="exam-top"><div class="wrap">
+    <button class="btn quiet sm" data-act="exit" title="Thoát, bài được lưu lại">Thoát</button>
+    <div class="ttl">${esc(st.key === "mixed" ? s.title : st.label)}${st.key !== "mixed" ? `<span class="han">${SECS[st.key].zh}</span>` : ""}</div>
+    ${stepTag}
+    <div class="timer" id="timer" role="timer">--:--</div>
+    ${SFX.btn()}
+  </div></div>`;
+  if (st.key === "writing") { app.innerHTML = `<div class="exam">${top}${renderWriting()}</div>`; afterWritingRender(); tickDisplay(); return; }
+  const u = curUid(), r = REG[u]; const off = numOffset();
+  const ans = s.answers[u], practice = s.mode === "practice", locked = practice && ans !== undefined;
+  const opts = optsOf(r);
+  let left = "", q = "";
+  // audio block
+  if (r.sec === "listening") {
+    const can = Speech.canPlay();
+    const used = s.plays[r.gkey] || 0, limit = practice ? Infinity : 1;
+    const playing = App.playingGroup === r.gkey;
+    const playsLeft = limit === Infinity ? "Nghe không giới hạn" : `Còn ${Math.max(0, limit - used)} lượt nghe`;
+    q += can
+      ? `<div class="audio"><button class="btn primary play" data-act="${playing ? "stop" : "play"}" aria-label="${playing ? "Dừng" : "Phát đoạn nghe"}" ${!playing && used >= limit ? "disabled" : ""}>${playing ? ICON_STOP : ICON_PLAY}</button>
+          <div class="meta"><b>${playing ? "Đang phát" : used >= limit ? "Đã nghe xong" : "Đoạn nghe"}</b>${playsLeft}${r.group.items.length > 1 ? `, đoạn này có ${r.group.items.length} câu hỏi` : ""}</div>${playing ? `<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>` : ""}</div>`
+      : `<div class="audio"><div class="meta"><b>Thiết bị không phát được giọng đọc tiếng Trung</b>Đọc lời thoại bên dưới thay cho phần nghe.</div></div>`;
+    const showTx = !can || locked;
+    if (showTx) q += `<details class="tx" ${!can ? "open" : ""}><summary>Lời thoại</summary>${transcriptHtml(r)}</details>`;
+    else if (practice) q += `<details class="tx"><summary>Xem lời thoại</summary>${transcriptHtml(r)}</details>`;
+    q += `<div style="height:16px"></div>`;
+  }
+  // stem
+  const stem = r.item.q || PARTS[r.part].stem || (r.part === "R3" ? `第（${r.idx + 1}）空应填入：` : "");
+  if (r.sec === "listening" && r.item.q && !practice) q += `<p class="stem hidden-stem">Câu hỏi được đọc ở cuối đoạn nghe. Chọn đáp án đúng.</p>`;
+  else if (stem) q += `<p class="stem">${esc(stem)}</p>`;
+  q += `<div class="opts" role="radiogroup" aria-label="Các lựa chọn">${opts.map((o, i) => {
+    let cls = "";
+    if (locked) { if (i === r.item.a) cls = "right"; else if (i === ans) cls = "wrong"; }
+    else if (i === ans) cls = "picked";
+    return `<button class="opt ${cls}" role="radio" aria-checked="${i === ans}" data-act="pick" data-i="${i}" ${locked ? "disabled" : ""}><span class="k">${LET[i]}</span><span>${esc(o)}</span></button>`;
+  }).join("")}</div>`;
+  if (locked) {
+    const ok = ans === r.item.a;
+    q += `<div class="explain ${ok ? "" : "bad"}" role="status"><b>${ok ? "Đúng rồi." : `Chưa đúng. Đáp án là ${LET[r.item.a]}.`}</b>${esc(r.item.e || "")}</div>`;
+  }
+  if (r.group.passage) left = `<div class="passage">${passageHtml(r.group.passage, r.part === "R3" ? r.idx + 1 : null)}</div>`;
+  const body = left ? `<div class="qgrid split">${left}<div>${q}</div></div>` : `<div style="max-width:760px">${q}</div>`;
+  // sheet
+  const sheet = st.items.map((uu, i) => {
+    const a2 = s.answers[uu]; let cls = "";
+    if (a2 !== undefined) cls = practice ? (a2 === REG[uu].item.a ? "ok" : "bad") : "ans";
+    if (i === s.idx) cls += " cur"; if (s.marked[uu]) cls += " mk";
+    return `<button class="sq ${cls}" data-act="jump" data-n="${i}" aria-label="Câu ${off + i + 1}${a2 !== undefined ? ", đã trả lời" : ""}${s.marked[uu] ? ", đã đánh dấu" : ""}">${off + i + 1}</button>`;
+  }).join("");
+  const answered = st.items.filter(uu => s.answers[uu] !== undefined).length;
+  const last = s.stepIdx === s.steps.length - 1;
+  const endLabel = s.mode === "exam" ? (last ? "Nộp bài" : "Nộp phần này") : "Kết thúc";
+  app.innerHTML = `<div class="exam">${top}
+    <div class="exam-body"><div class="wrap">
+      <div>
+        <div class="qhead"><span class="qnum">${off + s.idx + 1}</span><span class="qpart">${esc(PARTS[r.part].name)}<span class="han">${PARTS[r.part].zh}</span></span></div>
+        ${body}
+      </div>
+      <aside class="sheet" aria-label="Phiếu trả lời">
+        <h3>Phiếu trả lời: ${answered}/${st.items.length} câu</h3>
+        <div class="sheet-grid">${sheet}</div>
+        <div class="legend">${practice
+          ? `<span><i style="background:var(--jade)"></i>Đúng</span><span><i style="background:var(--red)"></i>Sai</span>`
+          : `<span><i style="background:var(--jade-soft)"></i>Đã trả lời</span>`}<span><i style="background:linear-gradient(225deg,var(--ochre) 30%,var(--surface) 30%)"></i>Đánh dấu xem lại</span></div>
+        <button class="btn ghost" data-act="end">${endLabel}</button>
+      </aside>
+    </div></div>
+    <div class="exam-foot"><div class="wrap">
+      <button class="btn ghost" data-act="prev" ${s.idx === 0 ? "disabled" : ""}><span aria-hidden="true">‹</span><span class="lbl">Câu trước</span></button>
+      <button class="btn ghost ${s.marked[u] ? "mark-on" : ""}" data-act="mark" aria-pressed="${!!s.marked[u]}">${s.marked[u] ? "Bỏ đánh dấu" : "Đánh dấu"}</button>
+      <span class="sp"></span>
+      ${s.idx < st.items.length - 1 ? `<button class="btn primary" data-act="next"><span class="lbl">Câu sau</span><span aria-hidden="true">›</span></button>` : `<button class="btn primary" data-act="end">${endLabel}</button>`}
+    </div></div>
+  </div>`;
+  tickDisplay();
+}
+function tickDisplay() {
+  const s = App.session, st = curStep();
+  if (st.key === "writing") { const w = s.writing; const lim = w.phase === "read" ? st.readTime : st.writeTime; updateTimer(lim - w.elapsed, lim); }
+  else if (st.time) updateTimer(st.time - s.elapsed, st.time);
+  else updateTimer(null, 0, s.elapsed);
+}
+
+function renderWriting() {
+  const s = App.session, st = curStep(), t = testById(st.testId), w = s.writing;
+  const tgt = t.writing.target || [350, 450];
+  const instr = `<div class="w-instr"><span class="han">仔细阅读下面这篇文章，时间为${Math.round(st.readTime / 60)}分钟，阅读时不能抄写、记录。阅读后，将这篇文章缩写成一篇短文，时间为${Math.round(st.writeTime / 60)}分钟。标题自拟，只需复述文章内容，不需加入自己的观点。</span>Đọc kỹ bài trong ${Math.round(st.readTime / 60)} phút, không ghi chép. Sau đó viết lại thành bài ngắn khoảng ${tgt[0]}–${tgt[1]} chữ trong ${Math.round(st.writeTime / 60)} phút, tự đặt tiêu đề, chỉ thuật lại nội dung.</div>`;
+  if (w.phase === "read") {
+    return `<div class="exam-body"><div class="wrap" style="grid-template-columns:1fr"><div>
+      ${instr}<div class="w-read">${esc(t.writing.passage).split(/\n+/).map(p => `<p>${p}</p>`).join("")}</div>
+    </div></div></div>
+    <div class="exam-foot"><div class="wrap"><span class="small muted">Bài đọc sẽ ẩn khi bắt đầu viết.</span><span class="sp"></span><button class="btn primary" data-act="start-write">Tôi đã đọc xong, bắt đầu viết</button></div></div>`;
+  }
+  return `<div class="exam-body"><div class="wrap" style="grid-template-columns:1fr"><div>
+    ${instr}
+    <div class="gaozhi">
+      <input class="gz-title" id="gz-title" placeholder="Tiêu đề" aria-label="Tiêu đề bài viết" value="${esc(w.title)}" maxlength="30">
+      <div class="gz-wrap" id="gz-wrap"><textarea class="gz" id="gz" aria-label="Bài viết" spellcheck="false" lang="zh">${esc(w.text)}</textarea></div>
+      <div class="w-count"><span>Số chữ: <b id="gz-count">${chars(w.text)}</b>, yêu cầu khoảng ${tgt[0]}–${tgt[1]}</span><span>Dấu câu cũng chiếm một ô như trên giấy thi</span></div>
+    </div>
+  </div></div></div>
+  <div class="exam-foot"><div class="wrap"><span class="small muted">Bài được lưu tự động.</span><span class="sp"></span><button class="btn primary" data-act="submit-writing">Nộp bài viết</button></div></div>`;
+}
+function fitGrid() {
+  const ta = $("#gz"), wrap = $("#gz-wrap"); if (!ta || !wrap) return;
+  const cs = getComputedStyle(ta.closest(".gaozhi"));
+  const cell = parseFloat(cs.getPropertyValue("--cell")) || 36;
+  const cols = Math.max(8, Math.min(24, Math.floor((wrap.clientWidth - 24) / cell)));
+  ta.style.width = cols * cell + "px";
+  ta.style.height = "auto"; ta.style.height = Math.max(cell * 10, Math.ceil(ta.scrollHeight / cell) * cell) + "px";
+}
+function afterWritingRender() {
+  const ta = $("#gz"); if (!ta) return;
+  fitGrid();
+  ta.addEventListener("input", () => { App.session.writing.text = ta.value; $("#gz-count").textContent = chars(ta.value); fitGrid(); });
+  ta.addEventListener("blur", saveSession);
+  const ti = $("#gz-title"); ti.addEventListener("input", () => { App.session.writing.title = ti.value; });
+}
+
+/* ======================= Rendering: results ======================= */
+function renderResult() {
+  const a = App.attempts.find(x => x.id === App.resultId);
+  if (!a) return `<section class="page"><div class="wrap"><p>Không tìm thấy kết quả.</p></div></section>`;
+  const items = a.items || [];
+  const c = items.filter(i => i.c).length;
+  const sec = a.sections || {};
+  const scoreCells = ["listening", "reading", "writing"].filter(k => sec[k]).map(k => {
+    const v = sec[k].score;
+    return `<div class="score-cell"><div class="big">${typeof v === "number" ? v : (a.writing?.grading ? `<span class="spinner"></span>` : "–")}<small>/100</small></div><div class="lbl">${SECS[k].name}<span class="han">${SECS[k].zh}</span>${sec[k].t ? `, đúng ${sec[k].c}/${sec[k].t}` : ""}</div></div>`;
+  }).join("");
+  let head;
+  if (a.kind === "full") {
+    const passLine = Math.round(a.totalMax * .6);
+    head = `<div class="score-row"><div class="score-cell"><div class="big">${a.total}<small>/${a.totalMax}</small></div><div class="lbl">Tổng điểm${a.totalComplete ? "" : " (chưa có điểm viết)"}</div>
+      <div class="pass">${a.totalComplete ? (a.total >= passLine ? `<span class="tag">Đạt mức ${passLine}</span>` : `<span class="tag red">Còn thiếu ${passLine - a.total} điểm để đạt</span>`) : ""}</div></div>${scoreCells}</div>`;
+  } else if (a.kind === "section") head = `<div class="score-row" style="grid-template-columns:repeat(2,1fr)">${scoreCells}<div class="score-cell"><div class="big">${fmt(a.duration)}</div><div class="lbl">Thời gian làm</div></div></div>`;
+  else head = `<div class="score-row" style="grid-template-columns:repeat(3,1fr)"><div class="score-cell"><div class="big">${items.length ? `${c}<small>/${items.length}</small>` : (a.writing?.grade ? `${a.writing.grade.score}<small>/100</small>` : "–")}</div><div class="lbl">${items.length ? "Câu đúng" : "Điểm bài viết"}</div></div><div class="score-cell"><div class="big">${items.length ? pct(c, items.length) + "%" : "–"}</div><div class="lbl">Tỉ lệ đúng</div></div><div class="score-cell"><div class="big">${fmt(a.duration)}</div><div class="lbl">Thời gian làm</div></div></div>`;
+  // part table
+  const byPart = {}; items.forEach(i => { const b = byPart[i.p] = byPart[i.p] || { c: 0, t: 0, ms: 0 }; b.t++; if (i.c) b.c++; b.ms += i.t; });
+  const partTable = Object.keys(byPart).length ? `<div class="panel"><h2>Theo dạng bài</h2><table class="acc-t"><thead><tr><th>Dạng bài</th><th>Đúng</th><th>Tỉ lệ</th><th>TB mỗi câu</th></tr></thead><tbody>
+    ${PART_ORDER.filter(p => byPart[p]).map(p => { const b = byPart[p], v = pct(b.c, b.t), cls = v < 50 ? "low" : v < 75 ? "mid" : ""; return `<tr><td><b>${esc(PARTS[p].name)}</b></td><td>${b.c}/${b.t}</td><td class="barcell"><div class="bar ${cls}"><i style="width:${v}%"></i></div><div class="acc">${v}%</div></td><td class="small">${Math.round(b.ms / b.t / 1000)} giây</td></tr>`; }).join("")}
+  </tbody></table></div>` : "";
+  // writing
+  let wr = "";
+  if (a.writing) {
+    const w = a.writing, g = w.grade;
+    let inner;
+    if (w.grading) inner = `<p><span class="spinner"></span>Claude đang chấm bài viết của bạn…</p>`;
+    else if (g) inner = `<p style="margin-bottom:14px"><b style="font-size:28px">${g.score}/100</b></p>
+      ${g.criteria.map(cr => `<div class="crit"><b>${esc(cr.name)}</b><span>${cr.score}${cr.max ? "/" + cr.max : ""}</span><span class="cc muted">${esc(cr.comment)}</span></div>`).join("")}
+      ${g.missing.length ? `<h3 style="margin-top:18px">Tình tiết còn thiếu</h3><ul>${g.missing.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
+      ${g.corrections.length ? `<h3 style="margin-top:18px">Câu nên sửa</h3>${g.corrections.map(f => `<div class="fix"><div class="han"><del>${esc(f.original)}</del></div><div class="han"><ins>${esc(f.fixed)}</ins></div><div class="small muted">${esc(f.why)}</div></div>`).join("")}` : ""}
+      ${g.summary ? `<h3 style="margin-top:18px">Nhận xét chung</h3><p>${esc(g.summary)}</p>` : ""}`;
+    else if (!w.chars) inner = `<p class="muted">Bạn chưa viết gì nên không có điểm phần này.</p>`;
+    else if (w.gradeError === "unavailable" || w.gradeError === "not_granted") inner = `<p class="muted">Chấm bằng AI chưa dùng được ở đây${w.gradeError === "not_granted" ? " vì quyền gọi Claude đang tắt" : ""}. Bài viết của bạn vẫn được lưu bên dưới.</p>`;
+    else if (w.gradeError) inner = `<p class="muted">${w.gradeError === "rate_limited" ? "Đã chạm giới hạn sử dụng, hãy thử lại sau ít phút." : "Chưa chấm được bài viết."}</p><button class="btn ghost sm" data-act="regrade">Chấm lại</button>`;
+    else inner = `<button class="btn primary sm" data-act="regrade">Chấm bài viết bằng AI</button>`;
+    wr = `<div class="panel"><h2>Bài viết${w.title ? `: <span class="han">${esc(w.title)}</span>` : ""}</h2><div class="ai">${inner}</div>
+      <details class="tx" style="margin-top:14px"><summary>Xem bài bạn đã viết (${w.chars} chữ)</summary><div class="your-text">${esc(w.text || "")}</div></details></div>`;
+  }
+  // review
+  const f = App.reviewFilter;
+  const shown = items.filter(i => f === "all" || (f === "wrong" && !i.c) || (f === "marked" && i.m));
+  const wrongN = items.filter(i => !i.c).length;
+  const review = items.length ? `<div class="panel"><h2>Xem lại từng câu</h2>
+    <div class="filters">
+      <button class="btn ghost sm" data-act="rf" data-f="all" aria-pressed="${f === "all"}">Tất cả (${items.length})</button>
+      <button class="btn ghost sm" data-act="rf" data-f="wrong" aria-pressed="${f === "wrong"}">Sai hoặc bỏ trống (${wrongN})</button>
+      <button class="btn ghost sm" data-act="rf" data-f="marked" aria-pressed="${f === "marked"}">Đã đánh dấu (${items.filter(i => i.m).length})</button>
+    </div>
+    ${shown.map(i => reviewItem(i, items.indexOf(i) + 1)).join("") || `<p class="muted">Không có câu nào.</p>`}
+  </div>` : "";
+  return `<section class="page"><div class="wrap">
+    <div class="sec-head"><div><h1>Kết quả: ${esc(a.title)}</h1><p class="intro">${a.mode === "exam" ? "Thi thử" : "Luyện tập"}, ${dateStr(a.at)}${a.kind === "full" || a.kind === "section" ? ". Điểm mỗi phần quy về thang 100 theo tỉ lệ câu đúng." : ""}</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${wrongN ? `<button class="btn primary" data-act="redo-wrong">Làm lại ${wrongN} câu sai</button>` : ""}<a class="btn ghost" href="#progress" data-act="nav" data-href="progress">Xem tiến độ</a></div></div>
+    ${head}${wr}${partTable}${review}
+  </div></section>`;
+}
+function reviewItem(i, n) {
+  const r = REG[i.u]; if (!r) return "";
+  const opts = optsOf(r);
+  const stem = r.item.q || PARTS[r.part].stem || (r.part === "R3" ? `第（${r.idx + 1}）空应填入：` : "");
+  return `<div class="rv">
+    <div class="rv-head"><b>Câu ${n}</b><span>${esc(PARTS[r.part].name)}</span>${i.c ? `<span class="tag">Đúng</span>` : i.a === null ? `<span class="tag ochre">Bỏ trống</span>` : `<span class="tag red">Sai</span>`}${i.m ? `<span class="tag ochre">Đã đánh dấu</span>` : ""}<span>${Math.round(i.t / 1000)} giây</span></div>
+    ${stem ? `<p class="stem" style="font-size:17px;margin-bottom:10px">${esc(stem)}</p>` : ""}
+    <div class="opts">${opts.map((o, k) => `<div class="opt ${k === r.item.a ? "right" : k === i.a ? "wrong" : ""}"><span class="k">${LET[k]}</span><span>${esc(o)}</span></div>`).join("")}</div>
+    ${r.item.e ? `<div class="explain"><b>Lời giải</b>${esc(r.item.e)}</div>` : ""}
+    ${r.sec === "listening" ? `<details class="tx"><summary>Lời thoại</summary>${transcriptHtml(r)}</details>` : ""}
+    ${r.group.passage ? `<details class="tx"><summary>Đoạn văn</summary><div class="tx-body">${passageHtml(r.group.passage, r.part === "R3" ? r.idx + 1 : null)}</div></details>` : ""}
+  </div>`;
+}
+
+/* ======================= Flashcards ======================= */
+const BUILTIN_DECK = {
+  id: "builtin-de-mau-1", title: "Từ vựng Đề mẫu 1", builtin: true, srs: {},
+  cards: [
+    ["熬夜", "áoyè", "thức khuya", "他昨晚熬夜写报告，今天特别困。"],
+    ["生物钟", "shēngwùzhōng", "đồng hồ sinh học", "经常倒班会打乱人的生物钟。"],
+    ["作息", "zuòxī", "giờ giấc làm việc và nghỉ ngơi", "放假期间也要保持规律的作息。"],
+    ["随机", "suíjī", "ngẫu nhiên", "电脑会随机选出三名获奖者。"],
+    ["柔弱", "róuruò", "mềm yếu, yếu ớt", "她看起来柔弱，其实非常坚强。"],
+    ["破土而出", "pò tǔ ér chū", "đội đất mọc lên", "春雨过后，竹笋纷纷破土而出。"],
+    ["根系", "gēnxì", "bộ rễ", "这棵树的根系非常发达。"],
+    ["积累", "jīlěi", "tích lũy", "词汇量需要一点一点地积累。"],
+    ["发起人", "fāqǐrén", "người khởi xướng", "他是这次环保活动的发起人。"],
+    ["翻来覆去", "fān lái fù qù", "lặp đi lặp lại nhiều lần; trằn trọc", "这个问题他翻来覆去想了一整夜。"],
+    ["公益", "gōngyì", "công ích, việc thiện cộng đồng", "她每个周末都去参加公益活动。"],
+    ["习以为常", "xí yǐ wéi cháng", "quen đến mức coi là bình thường", "对于城市的噪音，他早已习以为常。"],
+    ["废弃", "fèiqì", "bỏ hoang, bị bỏ đi", "这座废弃的工厂被改造成了博物馆。"],
+    ["检测", "jiǎncè", "kiểm tra, kiểm nghiệm", "产品出厂前都要经过严格检测。"],
+    ["污染物", "wūrǎnwù", "chất gây ô nhiễm", "工厂必须处理好排放的污染物。"],
+    ["曲折", "qūzhé", "quanh co, nhiều tình tiết", "这部电影情节曲折，很吸引人。"],
+    ["浓厚", "nónghòu", "nồng hậu, sâu đậm", "他对历史有着浓厚的兴趣。"],
+    ["积蓄", "jīxù", "tiền tiết kiệm", "他用多年的积蓄买了一套房子。"],
+    ["悠久", "yōujiǔ", "lâu đời", "中国有着悠久的饮茶历史。"],
+    ["吸取", "xīqǔ", "rút ra (bài học, kinh nghiệm)", "我们要从这次失败中吸取教训。"],
+    ["挫折", "cuòzhé", "thất bại, trắc trở", "遇到挫折时不要轻易放弃。"],
+    ["拖延", "tuōyán", "trì hoãn, lần lữa", "别再拖延了，今天就把作业做完。"],
+    ["本能", "běnnéng", "bản năng", "遇到危险时，人会本能地保护自己。"],
+    ["苛刻", "kēkè", "khắt khe", "这家公司的招聘条件非常苛刻。"],
+    ["栩栩如生", "xǔxǔ rú shēng", "sống động như thật", "画上的小鸟栩栩如生。"],
+    ["失传", "shīchuán", "thất truyền", "很多传统手艺已经失传了。"],
+    ["敏感", "mǐngǎn", "nhạy cảm", "她对别人的评价非常敏感。"],
+    ["概率", "gàilǜ", "xác suất", "连续两次中奖的概率很低。"],
+    ["焦虑", "jiāolǜ", "lo âu", "考试前感到焦虑是很正常的。"],
+    ["普及", "pǔjí", "phổ cập, phổ biến rộng", "智能手机已经在农村普及了。"],
+    ["打磨", "dǎmó", "mài giũa, trau chuốt", "这件作品他打磨了整整一年。"],
+    ["舍不得", "shěbude", "không nỡ, tiếc", "这件旧衣服她一直舍不得扔。"],
+    ["格外", "géwài", "đặc biệt, hết sức", "雨后的空气格外清新。"],
+    ["一味", "yíwèi", "cứ một mực", "一味地抱怨解决不了问题。"]
+  ].map((c, i) => ({ id: "b" + (i + 1), w: c[0], p: c[1], m: c[2], ex: c[3] }))
+};
+const DAY = 86400000, BOX_DAYS = [0, 1, 2, 4, 8, 16, 32];
+const PAGES = ["progress", "notebook", "import", "flashcards", "quiz"];
+const deckById = id => App.decks.find(d => d.id === id);
+function deckCounts(d) {
+  const now = Date.now(); let due = 0, nw = 0, known = 0;
+  for (const c of d.cards) { const s = d.srs && d.srs[c.id]; if (!s) nw++; else { if (s.d <= now) due++; if (s.b >= 3) known++; } }
+  return { due, nw, known, total: d.cards.length };
+}
+let saveDeckTimer = null;
+function queueSaveDeck(d) { clearTimeout(saveDeckTimer); saveDeckTimer = setTimeout(() => Store.saveDeck(d), 1200); }
+
+function startStudy(deckId, reversed, onlyIds) {
+  const d = deckById(deckId); if (!d || !d.cards.length) return toast("Bộ thẻ này chưa có thẻ nào.");
+  d.srs = d.srs || {};
+  const now = Date.now();
+  let queue, extra = false;
+  if (onlyIds && onlyIds.length) queue = shuffle(onlyIds.filter(id => d.cards.some(c => c.id === id)));
+  else {
+    const due = shuffle(d.cards.filter(c => d.srs[c.id] && d.srs[c.id].d <= now)).map(c => c.id);
+    const nw = d.cards.filter(c => !d.srs[c.id]).slice(0, 15).map(c => c.id);
+    queue = [...due, ...nw].slice(0, 40);
+    if (!queue.length) { queue = shuffle(d.cards).slice(0, 20).map(c => c.id); extra = true; }
+  }
+  App.study = { deckId, queue, pos: 0, flipped: false, reversed: !!reversed, stats: [0, 0, 0, 0], extra };
+  App.view = "study"; render(); window.scrollTo(0, 0);
+}
+function nextBox(b, r) { return Math.min(6, r === 0 ? 0 : r === 1 ? Math.max(1, b) : r === 2 ? b + 1 : b + 2); }
+function rateCard(r) {
+  const st = App.study, d = deckById(st.deckId), cid = st.queue[st.pos];
+  if (!cid || !st.flipped) return;
+  const b = nextBox((d.srs[cid] || { b: 0 }).b, r);
+  d.srs[cid] = { b, d: r === 0 ? Date.now() : Date.now() + BOX_DAYS[b] * DAY - 3600000 };
+  st.stats[r]++;
+  r === 0 ? SFX.wrong() : SFX.correct();
+  if (r === 0) st.queue.splice(Math.min(st.queue.length, st.pos + 4), 0, cid);
+  st.pos++; st.flipped = false;
+  queueSaveDeck(d); render();
+}
+function cellsHtml(w) {
+  const chs = [...w];
+  if (chs.length > 5) return `<div class="f-han">${esc(w)}</div>`;
+  return `<div class="word-cells" role="img" aria-label="${esc(w)}">${chs.map(ch => `<span class="cell" aria-hidden="true"><span>${esc(ch)}</span></span>`).join("")}</div>`;
+}
+function renderStudy() {
+  const st = App.study, d = deckById(st.deckId);
+  if (!d) { App.view = "page"; App.page = "flashcards"; return render(); }
+  const top = `<div class="study-top"><button class="btn quiet sm" data-act="study-exit">Thoát</button><b>${esc(d.title)}</b><span class="small muted">${Math.min(st.pos + 1, st.queue.length)}/${st.queue.length}</span></div>
+    <div class="progress-line"><i style="width:${pct(st.pos, st.queue.length)}%"></i></div>`;
+  if (st.pos >= st.queue.length) {
+    const c = deckCounts(d);
+    return `<div class="wrap"><div class="study">${top}
+      <h1 style="font-size:32px">Xong lượt ôn</h1>
+      <p class="intro" style="margin-top:8px">${st.stats[2] + st.stats[3]} thẻ nhớ tốt, ${st.stats[1]} thẻ còn khó, ${st.stats[0]} lần quên. Bộ này có ${c.known}/${c.total} thẻ đã thuộc${c.due ? `, còn ${c.due} thẻ đến hạn` : ""}.</p>
+      <div class="inline" style="margin-top:24px">
+        <button class="btn primary" data-act="study" data-deck="${esc(d.id)}">Ôn tiếp</button>
+        <button class="btn ghost" data-act="quiz-deck" data-deck="${esc(d.id)}">Chơi quiz bộ này</button>
+        <button class="btn quiet" data-act="study-exit">Về danh sách thẻ</button>
+      </div></div></div>`;
+  }
+  const c = d.cards.find(x => x.id === st.queue[st.pos]);
+  if (!c) { st.pos++; return renderStudy(); }
+  const s = d.srs[c.id] || { b: 0 };
+  const iv = r => { const b = nextBox(s.b, r); return r === 0 ? "Gặp lại ngay" : BOX_DAYS[b] <= 1 ? "1 ngày" : BOX_DAYS[b] + " ngày"; };
+  const front = st.reversed
+    ? `<div class="f-mean">${esc(c.m)}</div><div class="f-hint">Từ tiếng Trung là gì? Nhấn để lật thẻ</div>`
+    : `${cellsHtml(c.w)}<div class="f-hint">Nhấn để lật thẻ</div>`;
+  const back = `<div class="f-han">${esc(c.w)}</div>${c.p ? `<div class="f-pin">${esc(c.p)}</div>` : ""}<div class="f-mean" style="margin-top:14px">${esc(c.m)}</div>${c.ex ? `<div class="f-ex">${esc(c.ex)}</div>` : ""}`;
+  return `<div class="wrap"><div class="study">${top}
+    ${st.extra && st.pos === 0 ? `<p class="small muted" style="margin-bottom:12px">Không có thẻ đến hạn, đây là lượt ôn thêm.</p>` : ""}
+    <div class="card3d ${st.flipped ? "flipped" : ""}" data-act="flip" role="button" tabindex="0" aria-label="${st.flipped ? "Mặt sau thẻ" : "Lật thẻ"}">
+      <div class="card-inner"><div class="face front">${front}</div><div class="face back">${back}</div></div>
+    </div>
+    <div class="center say"><button class="btn quiet sm" data-act="say" data-t="${esc(c.w)}">Nghe phát âm</button></div>
+    ${st.flipped ? `<div class="rate" role="group" aria-label="Bạn nhớ thẻ này thế nào">
+      <button class="btn ghost r0" data-act="rate" data-r="0">Quên<small>${iv(0)}</small></button>
+      <button class="btn ghost" data-act="rate" data-r="1">Khó<small>${iv(1)}</small></button>
+      <button class="btn ghost" data-act="rate" data-r="2">Nhớ<small>${iv(2)}</small></button>
+      <button class="btn ghost r3" data-act="rate" data-r="3">Dễ<small>${iv(3)}</small></button></div>
+      <p class="kbd-hint">Phím 1 đến 4 để chấm nhanh</p>`
+      : `<div class="center" style="margin-top:20px"><button class="btn primary" data-act="flip">Lật thẻ</button></div><p class="kbd-hint">Phím cách để lật thẻ</p>`}
+  </div></div>`;
+}
+
+function deckToLines(d) { return d.cards.map(c => [c.w, c.p, c.m, c.ex].map(x => x || "").join(" | ").replace(/(\s\|\s)+$/, "")).join("\n"); }
+function openDeckEditor(id) { App.editDeckId = id || null; App.view = "deckedit"; render(); window.scrollTo(0, 0); }
+function renderDeckEdit() {
+  const d = App.editDeckId ? deckById(App.editDeckId) : null;
+  return `<section class="page"><div class="wrap" style="max-width:820px">
+    <h1>${d ? "Sửa bộ thẻ" : "Tạo bộ thẻ mới"}</h1>
+    <p class="intro">Mỗi dòng là một thẻ, các cột cách nhau bằng dấu |: chữ Hán | pinyin | nghĩa tiếng Việt | câu ví dụ. Pinyin và ví dụ có thể bỏ trống.</p>
+    <label class="small muted" for="dk-title" style="display:block;margin-top:24px">Tên bộ thẻ</label>
+    <input class="field" id="dk-title" maxlength="60" value="${esc(d ? d.title : "")}" placeholder="Ví dụ: Thành ngữ HSK6">
+    <label class="small muted" for="dk-lines" style="display:block;margin-top:16px">Các thẻ</label>
+    <textarea class="field" id="dk-lines" style="min-height:320px" placeholder="拖延 | tuōyán | trì hoãn | 别再拖延了。">${esc(d ? deckToLines(d) : "")}</textarea>
+    <div id="dk-err" class="errs"></div>
+    <div class="inline" style="margin-top:16px"><button class="btn primary" data-act="deck-save">Lưu bộ thẻ</button><button class="btn quiet" data-act="deck-cancel">Huỷ</button></div>
+  </div></section>`;
+}
+async function saveDeckFromEditor() {
+  const title = $("#dk-title").value.trim() || "Bộ thẻ của tôi";
+  const rows = $("#dk-lines").value.split(/\n+/).map(l => l.split(/\s*[|\t]\s*/).map(x => x.trim())).filter(r => r[0]);
+  const bad = rows.filter(r => !r[2] && !r[1]);
+  if (!rows.length) { $("#dk-err").textContent = "Chưa có thẻ nào."; return; }
+  if (bad.length) { $("#dk-err").textContent = `Có ${bad.length} dòng thiếu nghĩa, ví dụ: “${bad[0].join(" | ")}”.`; return; }
+  const old = App.editDeckId ? deckById(App.editDeckId) : null;
+  const byW = new Map((old ? old.cards : []).map(c => [c.w, c.id]));
+  const seen = new Set();
+  const cards = rows.filter(r => !seen.has(r[0]) && seen.add(r[0])).map((r, i) => ({
+    id: byW.get(r[0]) || "c" + Date.now().toString(36) + i,
+    w: r[0].slice(0, 20), p: r[2] ? (r[1] || "").slice(0, 60) : "", m: (r[2] || r[1]).slice(0, 120), ex: (r[3] || "").slice(0, 160)
+  }));
+  let d;
+  if (old) { old.title = title; old.cards = cards; const keep = {}; cards.forEach(c => { if (old.srs && old.srs[c.id]) keep[c.id] = old.srs[c.id]; }); old.srs = keep; d = old; }
+  else { d = { id: "d-" + Date.now().toString(36), title, cards, srs: {} }; App.decks.push(d); }
+  await Store.saveDeck(d);
+  toast(`Đã lưu “${title}” (${cards.length} thẻ).`);
+  App.view = "page"; App.page = "flashcards"; render();
+}
+
+function testText(t) {
+  const out = [];
+  for (const sec of ["listening", "reading"]) for (const p of (t[sec]?.parts || [])) for (const g of p.groups || []) {
+    (g.audio || []).forEach(l => out.push(l.t));
+    if (g.passage) out.push(g.passage.replace(/\{\d+\}/g, "___"));
+    (g.options || []).forEach(o => out.push(o));
+    (g.items || []).forEach(it => { if (it.q) out.push(it.q); (it.o || []).forEach(o => out.push(o)); });
+  }
+  if (t.writing?.passage) out.push(t.writing.passage);
+  return out.join("\n");
+}
+function wrongText() {
+  const seenG = new Set(), out = [];
+  for (const w of App.state.wrong || []) {
+    const r = REG[w.u]; if (!r) continue;
+    if (!seenG.has(r.gkey)) { seenG.add(r.gkey); (r.group.audio || []).forEach(l => out.push(l.t)); if (r.group.passage) out.push(r.group.passage.replace(/\{\d+\}/g, "___")); }
+    if (r.item.q) out.push(r.item.q); optsOf(r).forEach(o => out.push(o));
+  }
+  return out.join("\n");
+}
+async function aiMakeDeck(text, title, key) {
+  if (App.aiBusy) return;
+  text = (text || "").trim();
+  if (chars(text) < 20) return toast("Văn bản quá ngắn để tạo thẻ.");
+  let sample = null;
+  try { sample = window.claude && window.claude.use ? await timeout(window.claude.use("sample"), 9000) : null; } catch (e) { sample = null; }
+  if (!sample) return toast("Tạo thẻ bằng AI chưa dùng được ở đây. Bạn vẫn có thể tự nhập thẻ.");
+  App.aiBusy = key; render();
+  const prompt = `Bạn là giáo viên tiếng Trung. Từ văn bản dưới đây, chọn 15 đến 25 từ vựng hoặc thành ngữ đáng học nhất cho người ôn thi HSK5–HSK6 (bỏ qua từ quá cơ bản thuộc HSK1–3). Với mỗi từ, ghi pinyin có dấu thanh, nghĩa tiếng Việt ngắn gọn đúng với ngữ cảnh trong văn bản, và một câu ví dụ tiếng Trung ngắn, tự nhiên.
+Chỉ trả về JSON, không kèm chữ nào khác: {"cards":[{"w":"汉字","p":"pīnyīn","m":"nghĩa tiếng Việt","ex":"例句。"}]}
+
+VĂN BẢN:
+${text.slice(0, 7000)}`;
+  try {
+    const g = await sample.json(prompt, { modelTier: "default" });
+    const seen = new Set();
+    const cards = (Array.isArray(g && g.cards) ? g.cards : [])
+      .map(c => ({ w: String(c.w || "").trim().slice(0, 20), p: String(c.p || "").trim().slice(0, 60), m: String(c.m || "").trim().slice(0, 120), ex: String(c.ex || "").trim().slice(0, 160) }))
+      .filter(c => c.w && c.m && !seen.has(c.w) && seen.add(c.w)).slice(0, 40)
+      .map((c, i) => Object.assign(c, { id: "c" + Date.now().toString(36) + i }));
+    if (!cards.length) throw { code: "empty" };
+    const d = { id: "d-" + Date.now().toString(36), title, cards, srs: {} };
+    App.decks.push(d); await Store.saveDeck(d);
+    toast(`Đã tạo “${title}” với ${cards.length} thẻ.`);
+  } catch (e) {
+    toast(e && e.code === "rate_limited" ? "Đã chạm giới hạn sử dụng, thử lại sau ít phút." : e && e.code === "not_granted" ? "Quyền gọi Claude đang tắt, bạn có thể bật lại trong mục Quyền của trang." : "Chưa tạo được thẻ, hãy thử lại.");
+  }
+  App.aiBusy = null; render();
+}
+
+function renderFlashcards() {
+  if (!App.ready) return `<section class="page"><div class="wrap"><h1>Flashcard</h1><p class="intro"><span class="spinner"></span>Đang tải dữ liệu…</p></div></section>`;
+  const today = new Date().toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
+  const nWrong = (App.state.wrong || []).filter(w => REG[w.u]).length;
+  const busy = k => App.aiBusy === k ? `<span class="spinner"></span>Đang tạo…` : "";
+  const rows = App.decks.map(d => {
+    const c = deckCounts(d), todo = c.due + Math.min(15, c.nw);
+    return `<div class="deck-row"><div><h3>${esc(d.title)}</h3>
+      <div class="deck-meta"><span><b>${c.total}</b> thẻ</span><span><b>${c.due}</b> đến hạn</span><span><b>${c.nw}</b> chưa học</span><span><b>${c.known}</b> đã thuộc</span></div></div>
+      <div class="deck-actions">
+        <button class="btn primary sm" data-act="study" data-deck="${esc(d.id)}">${todo ? `Học ${Math.min(40, todo)} thẻ` : "Ôn thêm"}</button>
+        <button class="btn ghost sm" data-act="study" data-deck="${esc(d.id)}" data-rev="1">Học ngược Việt sang Trung</button>
+        <button class="btn ghost sm" data-act="quiz-deck" data-deck="${esc(d.id)}" ${d.cards.length < 4 ? "disabled" : ""}>Chơi quiz</button>
+        <button class="btn quiet sm" data-act="deck-edit" data-deck="${esc(d.id)}">Sửa</button>
+        ${d.builtin ? "" : `<button class="btn quiet sm danger" data-act="deck-del" data-deck="${esc(d.id)}">Xoá</button>`}
+      </div></div>`;
+  }).join("");
+  return `<section class="page"><div class="wrap">
+    <h1>Flashcard</h1>
+    <p class="intro">Thẻ được ôn theo lịch lặp lại ngắt quãng: thẻ nhớ tốt sẽ giãn ra 2, 4, 8, 16 ngày mới gặp lại, thẻ quên sẽ quay lại ngay trong lượt.</p>
+    <div class="deck-list" style="margin-top:28px">${rows}</div>
+    <div class="panel"><h2>Tạo bộ thẻ mới</h2><div class="create-grid">
+      <div class="create-item"><h3>Từ một đề trong ngân hàng</h3><p>Claude đọc toàn bộ đề, chọn các từ đáng học ở trình độ HSK5–6 kèm pinyin, nghĩa và ví dụ.</p>
+        <div class="inline"><select class="field" id="ai-test" aria-label="Chọn đề">${App.tests.map(t => `<option value="${esc(t.id)}">${esc(t.title)}</option>`).join("")}</select>
+        <button class="btn primary sm" data-act="ai-test" ${App.aiBusy ? "disabled" : ""}>${busy("test") || "Tạo bằng AI"}</button></div></div>
+      <div class="create-item"><h3>Từ các câu bạn làm sai</h3><p>${nWrong ? `Lấy từ vựng trong ${nWrong} câu đang nằm trong sổ câu sai.` : "Sổ câu sai đang trống. Làm vài bài trước rồi quay lại đây."}</p>
+        <button class="btn primary sm" data-act="ai-wrong" ${!nWrong || App.aiBusy ? "disabled" : ""}>${busy("wrong") || "Tạo bằng AI"}</button></div>
+      <div class="create-item"><h3>Từ đoạn văn bạn dán vào</h3><p>Bài báo, bài khoá hay đoạn hội thoại tiếng Trung đều được.</p>
+        <textarea class="field" id="ai-text" placeholder="Dán đoạn văn tiếng Trung vào đây"></textarea>
+        <div style="margin-top:10px"><button class="btn primary sm" data-act="ai-text" data-date="${today}" ${App.aiBusy ? "disabled" : ""}>${busy("text") || "Tạo bằng AI"}</button></div></div>
+      <div class="create-item"><h3>Tự nhập</h3><p>Gõ hoặc dán danh sách từ, mỗi dòng một thẻ.</p><button class="btn ghost sm" data-act="deck-new">Tạo bộ thẻ trống</button></div>
+    </div></div>
+  </div></section>`;
+}
+
+/* ======================= Quiz game ======================= */
+const Game = { room: null, roomChecked: false, timer: null, unsub: null };
+function makeQuiz(d, n) {
+  const cards = shuffle(d.cards).slice(0, n);
+  const fieldOf = { w2m: "m", m2w: "w", w2p: "p" }, promptOf = { w2m: "w", m2w: "m", w2p: "w" };
+  return cards.map((c, i) => {
+    let kinds = ["w2m", "m2w"]; if (c.p && d.cards.filter(x => x.p).length >= 4) kinds.push("w2p");
+    const k = kinds[Math.floor(Math.random() * kinds.length)];
+    const f = fieldOf[k], right = c[f];
+    const used = new Set([right]), wrong = [];
+    for (const x of shuffle(d.cards)) { if (wrong.length >= 3) break; if (x.id === c.id || !x[f] || used.has(x[f])) continue; used.add(x[f]); wrong.push(x[f]); }
+    const o = shuffle([right, ...wrong]);
+    return { k, p: c[promptOf[k]], o, a: o.indexOf(right), cid: c.id };
+  });
+}
+function points(ms, dur, streak) { return Math.round(1000 * (1 - .5 * Math.min(ms, dur) / dur)) + Math.min(Math.max(streak - 1, 0), 5) * 100; }
+function quizSettings() {
+  return { deckId: $("#qz-deck")?.value, n: +($("#qz-n")?.value || 10), dur: +($("#qz-t")?.value || 20) };
+}
+
+function startSolo(deckId, n, dur) {
+  const d = deckById(deckId); if (!d || d.cards.length < 4) return toast("Cần bộ thẻ có ít nhất 4 thẻ.");
+  App.game = { role: "solo", deckId, n, durS: dur, title: d.title, qs: makeQuiz(d, n), qi: -1, dur: dur * 1000, score: 0, streak: 0, correct: 0, wrong: [], phase: "q" };
+  App.view = "game"; soloNext(); window.scrollTo(0, 0);
+}
+function soloNext() {
+  const g = App.game; g.qi++;
+  if (g.qi >= g.qs.length) return endSolo();
+  g.phase = "q"; g.qStart = Date.now(); g.my = null; g.gained = 0;
+  startGameTimer(); render();
+}
+function soloAnswer(c) {
+  const g = App.game; if (!g || g.phase !== "q") return;
+  const q = g.qs[g.qi]; const ms = Date.now() - g.qStart; g.my = c;
+  if (c === q.a) { g.streak++; g.correct++; g.gained = points(ms, g.dur, g.streak); g.score += g.gained; g.lastOk = true; SFX.correct(); }
+  else { g.streak = 0; g.gained = 0; g.lastOk = false; g.wrong.push(q.cid); SFX.wrong(); }
+  g.phase = "reveal"; stopGameTimer(); render();
+}
+function endSolo() {
+  stopGameTimer(); const g = App.game; g.phase = "end";
+  App.state.best = App.state.best || {};
+  const prev = App.state.best[g.deckId] || 0; g.prevBest = prev;
+  if (g.score > prev) { App.state.best[g.deckId] = g.score; Store.saveState(App.state); }
+  render();
+}
+
+async function startHost(deckId, n, dur) {
+  const d = deckById(deckId); if (!d || d.cards.length < 4) return toast("Cần bộ thẻ có ít nhất 4 thẻ.");
+  if (!Game.room) return toast("Chơi nhiều người chưa dùng được ở đây.");
+  const pin = String(Math.floor(100000 + Math.random() * 900000));
+  let nr;
+  try { nr = await Game.room.join("hsk6-" + pin); } catch (e) { return toast(e && e.code === "limit_reached" ? "Đang mở quá nhiều phòng, hãy thoát bớt rồi thử lại." : "Không tạo được phòng, thử lại sau."); }
+  App.game = { role: "host", pin, nr, deckId, n, durS: dur, title: d.title, qs: makeQuiz(d, n), qi: -1, dur: dur * 1000, phase: "lobby", players: {}, answers: {}, counts: [0, 0, 0, 0] };
+  App.view = "game";
+  Game.unsub = nr.onPeers(ch => hostPeers(ch));
+  hostPublish(); render(); window.scrollTo(0, 0);
+}
+function activePlayers(g) { return Object.keys(g.players).filter(k => !g.players[k].gone); }
+function hostPeers(ch) {
+  const g = App.game; if (!g || g.role !== "host") return;
+  let changed = false; const here = new Set();
+  for (const p of ch.peers) {
+    if (p.sameTab || p.kind !== "viewer") continue;
+    const pr = p.presence || {}; if (pr.role !== "player") continue;
+    here.add(p.peer);
+    const nm = String(pr.name || "").replace(/\s+/g, " ").trim().slice(0, 20) || "Người chơi";
+    let pl = g.players[p.peer];
+    if (!pl) { pl = g.players[p.peer] = { name: nm, score: 0, streak: 0, last: null, gone: false }; changed = true; }
+    if (g.phase === "q" && pr.a && pr.a.qi === g.qi && !g.answers[p.peer] && Number.isInteger(pr.a.c) && pr.a.c >= 0 && pr.a.c < g.qs[g.qi].o.length) {
+      g.answers[p.peer] = { c: pr.a.c, ms: Date.now() - g.qStart }; changed = true;
+    }
+  }
+  for (const k of Object.keys(g.players)) {
+    const gone = !here.has(k);
+    if (gone !== g.players[k].gone) { g.players[k].gone = gone; changed = true; }
+    if (gone && g.phase === "lobby") { delete g.players[k]; changed = true; }
+  }
+  if (!changed) return;
+  if (g.phase === "lobby") hostPublish();
+  if (g.phase === "q") { const act = activePlayers(g); if (act.length && act.every(k => g.answers[k])) return hostReveal(); }
+  render();
+}
+function hostStartQ() {
+  const g = App.game; g.qi++;
+  if (g.qi >= g.qs.length) { g.phase = "end"; hostPublish(); render(); return; }
+  g.phase = "q"; g.answers = {}; g.qStart = Date.now();
+  hostPublish(); startGameTimer(); render();
+}
+function hostReveal() {
+  const g = App.game; if (!g || g.phase !== "q") return;
+  stopGameTimer(); const q = g.qs[g.qi]; g.counts = [0, 0, 0, 0];
+  for (const k of Object.keys(g.players)) {
+    const pl = g.players[k], an = g.answers[k];
+    if (an) g.counts[an.c]++;
+    if (an && an.c === q.a) { pl.streak++; const pts = points(an.ms, g.dur, pl.streak); pl.score += pts; pl.last = { ok: 1, g: pts }; }
+    else { pl.streak = 0; pl.last = { ok: 0, g: 0 }; }
+  }
+  g.phase = "reveal"; hostPublish(); render();
+}
+const ranking = g => Object.entries(g.players).sort((a, b) => b[1].score - a[1].score);
+function hostPublish() {
+  const g = App.game; if (!g || !g.nr) return;
+  const st = { ph: g.phase, qi: g.qi, n: g.qs.length, dur: g.dur, title: g.title.slice(0, 40), np: activePlayers(g).length };
+  const q = g.qs[g.qi];
+  if ((g.phase === "q" || g.phase === "reveal") && q) st.q = { k: q.k, p: q.p, o: q.o };
+  if (g.phase === "reveal") { st.a = q.a; st.cnt = g.counts; }
+  if (g.phase === "reveal" || g.phase === "board" || g.phase === "end") {
+    const rk = ranking(g); st.res = {};
+    rk.slice(0, 60).forEach(([k, pl], i) => { st.res[k] = [pl.last ? pl.last.ok : 0, pl.last ? pl.last.g : 0, pl.score, i + 1]; });
+    if (g.phase !== "reveal") st.top = rk.slice(0, 5).map(([, pl]) => [pl.name, pl.score]);
+  }
+  g.nr.presence({ role: "host", g: st }).catch(() => {
+    if (st.res) { delete st.res; g.nr.presence({ role: "host", g: st }).catch(() => {}); }
+  });
+}
+function hostAgain() {
+  const g = App.game, d = deckById(g.deckId); if (!d) return;
+  g.qs = makeQuiz(d, g.n); g.qi = -1; g.phase = "lobby"; g.answers = {};
+  for (const k of Object.keys(g.players)) { if (g.players[k].gone) delete g.players[k]; else Object.assign(g.players[k], { score: 0, streak: 0, last: null }); }
+  hostPublish(); render();
+}
+
+async function joinGame(pin, name) {
+  pin = String(pin || "").replace(/\D/g, ""); name = String(name || "").replace(/\s+/g, " ").trim().slice(0, 20);
+  if (pin.length !== 6) return toast("Mã phòng gồm 6 chữ số.");
+  if (!name) return toast("Nhập tên hiển thị của bạn.");
+  if (!Game.room) return toast("Chơi nhiều người chưa dùng được ở đây.");
+  let nr;
+  try { nr = await Game.room.join("hsk6-" + pin); } catch (e) { return toast("Không vào được phòng, thử lại sau."); }
+  lsSet("hsk6.nick", name);
+  App.game = { role: "player", pin, name, nr, st: null, stKey: "", my: {}, myPeer: null, localStart: 0 };
+  nr.presence({ role: "player", name }).catch(() => {});
+  App.view = "game";
+  Game.unsub = nr.onPeers(ch => playerPeers(ch));
+  render(); window.scrollTo(0, 0);
+  setTimeout(() => { const g = App.game; if (g && g.role === "player" && g.pin === pin && !g.st) { g.noHost = true; render(); } }, 8000);
+}
+function cleanState(s) {
+  if (!s || typeof s !== "object") return null;
+  const out = { ph: String(s.ph || ""), qi: Number.isInteger(s.qi) ? s.qi : -1, n: Number(s.n) || 0, dur: Math.min(120000, Math.max(3000, Number(s.dur) || 20000)), title: String(s.title || "").slice(0, 40), np: Number(s.np) || 0 };
+  if (s.q && Array.isArray(s.q.o)) out.q = { k: String(s.q.k || ""), p: String(s.q.p || "").slice(0, 200), o: s.q.o.slice(0, 4).map(x => String(x).slice(0, 200)) };
+  if (Number.isInteger(s.a)) out.a = s.a;
+  if (Array.isArray(s.cnt)) out.cnt = s.cnt.slice(0, 4).map(x => Number(x) || 0);
+  if (s.res && typeof s.res === "object") out.res = s.res;
+  if (Array.isArray(s.top)) out.top = s.top.slice(0, 5).map(r => [String((r || [])[0] || "").slice(0, 20), Number((r || [])[1]) || 0]);
+  return out;
+}
+function playerPeers(ch) {
+  const g = App.game; if (!g || g.role !== "player") return;
+  const me = ch.peers.find(p => p.sameTab); if (me) g.myPeer = me.peer;
+  const h = ch.peers.find(p => !p.sameTab && p.presence && p.presence.role === "host" && p.presence.g);
+  if (!h) { if (g.st && !g.hostGone) { g.hostGone = true; stopGameTimer(); render(); } return; }
+  const key = JSON.stringify(h.presence.g);
+  if (key === g.stKey && !g.hostGone) return;
+  g.hostGone = false; g.noHost = false;
+  const prev = g.st; g.stKey = key; g.st = cleanState(h.presence.g);
+  if (!g.st) return;
+  if (g.st.ph === "q" && (!prev || prev.ph !== "q" || prev.qi !== g.st.qi)) { g.localStart = Date.now(); startGameTimer(); }
+  if (g.st.ph !== "q") stopGameTimer();
+  if (g.st.ph === "reveal" && (!prev || prev.ph !== "reveal" || prev.qi !== g.st.qi)) {
+    const mine = g.st.res && g.myPeer && Array.isArray(g.st.res[g.myPeer]) ? g.st.res[g.myPeer] : null;
+    const ok = mine ? !!mine[0] : g.my[g.st.qi] === g.st.a;
+    ok ? SFX.correct() : SFX.wrong();
+  }
+  if (g.st.ph === "lobby" && prev && prev.ph !== "lobby") g.my = {};
+  render();
+}
+function playerAnswer(c) {
+  const g = App.game, st = g && g.st;
+  if (!st || st.ph !== "q" || g.my[st.qi] !== undefined) return;
+  if (Date.now() - g.localStart > st.dur) return;
+  g.my[st.qi] = c; SFX.select(); g.nr.presence({ a: { qi: st.qi, c } }).catch(() => {}); render();
+}
+function leaveGame() {
+  stopGameTimer();
+  const g = App.game;
+  try { Game.unsub && Game.unsub(); } catch (e) {}
+  Game.unsub = null;
+  if (g && g.nr) { g.nr.leave().catch(() => {}); }
+  App.game = null; App.view = "page"; App.page = "quiz";
+  if (location.hash !== "#quiz") location.hash = "quiz"; render();
+}
+function startGameTimer() { stopGameTimer(); Game.timer = setInterval(gameTick, 200); setTimeout(gameTick, 0); }
+function stopGameTimer() { clearInterval(Game.timer); Game.timer = null; }
+function gameTick() {
+  const g = App.game; if (!g || App.view !== "game") return stopGameTimer();
+  let start, dur;
+  if (g.role === "player") { if (!g.st || g.st.ph !== "q") return; start = g.localStart; dur = g.st.dur; }
+  else { if (g.phase !== "q") return; start = g.qStart; dur = g.dur; }
+  const left = Math.max(0, dur - (Date.now() - start));
+  const el = $("#gtime"); if (el) el.textContent = Math.ceil(left / 1000);
+  const bar = $("#gbar"); if (bar) bar.style.width = (left / dur * 100) + "%";
+  if (left <= 0) { if (g.role === "solo") soloAnswer(-1); else if (g.role === "host") hostReveal(); else { stopGameTimer(); if (g.timeUpQi !== g.st.qi) { g.timeUpQi = g.st.qi; render(); } } }
+}
+
+const QLABEL = { w2m: "Nghĩa của từ này là gì?", m2w: "Từ nào mang nghĩa này?", w2p: "Phiên âm đúng của từ này là gì?" };
+function qHeadHtml(q) { const han = q.k !== "m2w"; return `<div class="gq"><div class="klabel">${QLABEL[q.k] || ""}</div><div class="gprompt${han ? " han" : ""}" ${han ? 'lang="zh"' : ""}>${esc(q.p)}</div></div>`; }
+function tilesHtml(q, o) {
+  const han = q.k === "m2w";
+  return `<div class="tiles">${q.o.map((t, i) => {
+    let cls = `tile t${i}`;
+    if (o.reveal !== undefined) cls += i === o.reveal ? " correct" : " dim";
+    else if (o.my !== undefined && o.my !== null && o.my !== i) cls += " dim";
+    return `<button class="${cls}${han ? " han" : ""}" ${o.click ? `data-act="g-ans" data-i="${i}"` : "disabled"}><span class="tk">${LET[i]}</span><span class="tt"${han ? ' lang="zh"' : ""}>${esc(t)}</span>${o.counts ? `<span class="tc">${o.counts[i] || 0}</span>` : ""}</button>`;
+  }).join("")}</div>`;
+}
+function podiumHtml(top) {
+  const order = [1, 0, 2].filter(i => top[i]);
+  return `<div class="podium">${order.map(i => `<div class="pod p${i + 1}"><div class="nm">${esc(top[i][0])}</div><div class="sc">${top[i][1]} điểm</div><div class="blk">${i + 1}</div></div>`).join("")}</div>`;
+}
+function boardHtml(top, meName, meRank, meScore) {
+  return `<div class="board">${top.map((r, i) => `<div class="board-row"><span class="rk">${i + 1}</span><b>${esc(r[0])}</b><span>${r[1]}</span></div>`).join("")}
+    ${meRank && meRank > top.length ? `<div class="board-row me"><span class="rk">${meRank}</span><b>${esc(meName)} (bạn)</b><span>${meScore}</span></div>` : ""}</div>`;
+}
+function gameTop(label, right) {
+  return `<div class="exam-top"><div class="wrap"><button class="btn quiet sm" data-act="g-exit">Thoát</button><div class="ttl">${esc(label)}</div><div style="margin-left:auto;font-weight:700;white-space:nowrap">${right || ""}</div>${SFX.btn()}</div></div>`;
+}
+function renderGame() {
+  const g = App.game; if (!g) { App.view = "page"; return render(); }
+  if (g.role === "solo") return renderSolo(g);
+  if (g.role === "host") return renderHost(g);
+  return renderPlayer(g);
+}
+function renderSolo(g) {
+  const q = g.qs[g.qi];
+  const top = gameTop(g.title, g.phase === "end" ? "" : `Câu ${g.qi + 1}/${g.qs.length}, ${g.score} điểm`);
+  if (g.phase === "end") {
+    const d = deckById(g.deckId); const wrongCards = [...new Set(g.wrong)].map(id => d && d.cards.find(c => c.id === id)).filter(Boolean);
+    return `<div class="game">${top}<div class="game-body"><div class="wrap">
+      <div class="center"><p class="muted">Kết quả</p><div class="pin" style="letter-spacing:0">${g.score}</div><p style="margin-top:10px">${g.correct}/${g.qs.length} câu đúng. ${g.score > g.prevBest ? (g.prevBest ? `Kỷ lục mới, vượt ${g.prevBest} điểm trước đó.` : "Đây là kỷ lục đầu tiên của bạn với bộ này.") : `Kỷ lục của bạn: ${g.prevBest} điểm.`}</p></div>
+      ${wrongCards.length ? `<div class="panel"><h2>Từ trả lời sai</h2><div class="hist">${wrongCards.map(c => `<div class="hist-row" style="grid-template-columns:auto 1fr"><b class="han" style="font-size:20px">${esc(c.w)}</b><span>${esc(c.p ? c.p + ", " : "")}${esc(c.m)}</span></div>`).join("")}</div></div>` : ""}
+      <div class="inline" style="justify-content:center;margin-top:28px">
+        <button class="btn primary" data-act="solo-again">Chơi lại</button>
+        ${wrongCards.length ? `<button class="btn ghost" data-act="solo-review">Ôn ${wrongCards.length} từ sai bằng flashcard</button>` : ""}
+        <button class="btn quiet" data-act="g-exit">Về trang Quiz</button>
+      </div></div></div></div>`;
+  }
+  if (g.phase === "reveal") {
+    const timeUp = g.my === -1;
+    return `<div class="game">${top}<div class="gbar"><i style="width:0"></i></div><div class="game-body"><div class="wrap">
+      <div class="feedback ${g.lastOk ? "ok" : "no"}" role="status"><div class="big">${g.lastOk ? `+${g.gained}` : timeUp ? "Hết giờ" : "Chưa đúng"}</div><p>${g.lastOk ? (g.streak > 1 ? `Chuỗi ${g.streak} câu đúng liên tiếp` : "Chính xác") : `Đáp án đúng là ${LET[q.a]}`}</p></div>
+      ${qHeadHtml(q)}${tilesHtml(q, { reveal: q.a })}
+      <div class="center" style="margin-top:24px"><button class="btn primary" data-act="solo-next" autofocus>${g.qi < g.qs.length - 1 ? "Câu tiếp" : "Xem kết quả"}</button></div>
+    </div></div></div>`;
+  }
+  return `<div class="game">${top}<div class="gbar"><i id="gbar"></i></div><div class="game-body"><div class="wrap">
+    <div class="gstat"><span class="small muted">${g.streak > 1 ? `Chuỗi ${g.streak}` : "Trả lời càng nhanh càng nhiều điểm"}</span><span class="gtime" id="gtime" role="timer">${Math.round(g.dur / 1000)}</span></div>
+    ${qHeadHtml(q)}${tilesHtml(q, { click: true })}
+    <p class="kbd-hint">Phím 1 đến 4 hoặc A đến D</p>
+  </div></div></div>`;
+}
+function renderHost(g) {
+  const act = activePlayers(g).length;
+  const top = gameTop(`${g.title}, phòng ${g.pin}`, g.phase === "lobby" ? `${act} người` : g.phase === "end" ? "" : `Câu ${g.qi + 1}/${g.qs.length}`);
+  const q = g.qs[g.qi];
+  if (g.phase === "lobby") {
+    const names = activePlayers(g).map(k => g.players[k].name);
+    return `<div class="game">${top}<div class="game-body"><div class="wrap center">
+      <p class="muted">Mã phòng</p><div class="pin">${g.pin}</div>
+      <p class="intro" style="margin:16px auto 0">Gửi link trang này cho người chơi. Họ mở trang, vào mục Quiz, nhập mã ${g.pin} và tên của mình.</p>
+      <div class="chips">${names.length ? names.map(n => `<span>${esc(n)}</span>`).join("") : `<p class="muted">Đang chờ người chơi vào phòng…</p>`}</div>
+      <div style="margin-top:32px"><button class="btn primary" data-act="h-start" ${act ? "" : "disabled"}>Bắt đầu với ${act} người</button></div>
+    </div></div></div>`;
+  }
+  if (g.phase === "q") {
+    return `<div class="game">${top}<div class="gbar"><i id="gbar"></i></div><div class="game-body"><div class="wrap">
+      <div class="gstat"><span><b style="font-size:22px">${Object.keys(g.answers).length}</b><span class="muted">/${act} đã trả lời</span></span><span class="gtime" id="gtime" role="timer">${Math.round(g.dur / 1000)}</span></div>
+      ${qHeadHtml(q)}${tilesHtml(q, {})}
+      <div class="center" style="margin-top:24px"><button class="btn ghost" data-act="h-reveal">Hiện đáp án ngay</button></div>
+    </div></div></div>`;
+  }
+  if (g.phase === "reveal") {
+    const right = g.counts[q.a] || 0;
+    return `<div class="game">${top}<div class="game-body"><div class="wrap">
+      ${qHeadHtml(q)}${tilesHtml(q, { reveal: q.a, counts: g.counts })}
+      <p class="center muted" style="margin-top:16px">${right}/${Object.keys(g.players).length} người trả lời đúng</p>
+      <div class="center" style="margin-top:20px"><button class="btn primary" data-act="h-board">${g.qi < g.qs.length - 1 ? "Xem bảng xếp hạng" : "Xem kết quả chung cuộc"}</button></div>
+    </div></div></div>`;
+  }
+  const rk = ranking(g).map(([, pl]) => [pl.name, pl.score]);
+  if (g.phase === "board") {
+    return `<div class="game">${top}<div class="game-body"><div class="wrap">
+      <h2 class="center" style="font-size:28px;margin-bottom:20px">Bảng xếp hạng</h2>${boardHtml(rk.slice(0, 5))}
+      <div class="center" style="margin-top:28px"><button class="btn primary" data-act="h-next">Câu tiếp</button></div>
+    </div></div></div>`;
+  }
+  return `<div class="game">${top}<div class="game-body"><div class="wrap">
+    <h2 class="center" style="font-size:30px">Kết quả chung cuộc</h2>${podiumHtml(rk)}
+    ${rk.length > 3 ? boardHtml(rk.slice(3, 15).map(r => r)).replace(/<span class="rk">(\d+)<\/span>/g, (m, n) => `<span class="rk">${+n + 3}</span>`) : ""}
+    <div class="inline" style="justify-content:center;margin-top:28px"><button class="btn primary" data-act="h-again">Chơi ván mới cùng phòng</button><button class="btn quiet" data-act="g-exit">Đóng phòng</button></div>
+  </div></div></div>`;
+}
+function renderPlayer(g) {
+  const st = g.st;
+  const mine = st && st.res && g.myPeer && Array.isArray(st.res[g.myPeer]) ? st.res[g.myPeer] : null;
+  const top = gameTop(`Phòng ${g.pin}`, mine ? `${Number(mine[2]) || 0} điểm` : esc(g.name));
+  const wrapIt = inner => `<div class="game">${top}${st && st.ph === "q" ? `<div class="gbar"><i id="gbar"></i></div>` : ""}<div class="game-body"><div class="wrap">${inner}</div></div></div>`;
+  if (g.noHost && !st) return wrapIt(`<div class="wait"><div class="big">Không tìm thấy phòng ${esc(g.pin)}</div><p class="muted" style="margin:10px 0 20px">Kiểm tra lại mã với người tổ chức. Phòng chỉ tồn tại khi người tổ chức đang mở trang.</p><button class="btn ghost" data-act="g-exit">Nhập mã khác</button></div>`);
+  if (g.hostGone) return wrapIt(`<div class="wait"><div class="big">Người tổ chức đã rời phòng</div><p class="muted" style="margin:10px 0 20px">Ván chơi đã kết thúc.</p><button class="btn ghost" data-act="g-exit">Về trang Quiz</button></div>`);
+  if (!st || st.ph === "lobby") return wrapIt(`<div class="wait"><span class="spinner"></span><div class="big" style="margin-top:12px">Bạn đã vào phòng ${esc(g.pin)}</div><p class="muted" style="margin-top:8px">Tên hiển thị: ${esc(g.name)}. Chờ người tổ chức bắt đầu${st ? `, phòng đang có ${st.np} người` : ""}.</p></div>`);
+  const q = st.q;
+  if (st.ph === "q" && q) {
+    const my = g.my[st.qi];
+    if (my !== undefined) return wrapIt(`<div class="gstat"><span></span><span class="gtime" id="gtime">${Math.round(st.dur / 1000)}</span></div><div class="wait"><div class="big">Đã chọn ${LET[my]}</div><p class="muted" style="margin-top:8px">Chờ mọi người trả lời…</p></div>`);
+    const over = Date.now() - g.localStart > st.dur;
+    if (over) return wrapIt(`<div class="wait"><div class="big">Hết giờ</div><p class="muted" style="margin-top:8px">Chờ đáp án…</p></div>`);
+    return wrapIt(`<div class="gstat"><span class="small muted">Câu ${st.qi + 1}/${st.n}</span><span class="gtime" id="gtime" role="timer">${Math.round(st.dur / 1000)}</span></div>${qHeadHtml(q)}${tilesHtml(q, { click: true })}`);
+  }
+  if (st.ph === "reveal" && q) {
+    const my = g.my[st.qi]; const ok = mine ? !!mine[0] : my === st.a;
+    return wrapIt(`<div class="feedback ${ok ? "ok" : "no"}" role="status"><div class="big">${ok ? `+${mine ? Number(mine[1]) || 0 : ""}` : my === undefined ? "Bạn chưa trả lời" : "Chưa đúng"}</div><p>${mine ? `Tổng ${Number(mine[2]) || 0} điểm, đang hạng ${Number(mine[3]) || "?"}` : ""}</p></div>${qHeadHtml(q)}${tilesHtml(q, { reveal: st.a })}`);
+  }
+  if (st.ph === "board") return wrapIt(`<h2 class="center" style="font-size:26px;margin-bottom:18px">Bảng xếp hạng</h2>${boardHtml(st.top || [], g.name, mine && Number(mine[3]), mine && Number(mine[2]))}<p class="center muted" style="margin-top:20px">Chờ câu tiếp theo…</p>`);
+  if (st.ph === "end") return wrapIt(`<h2 class="center" style="font-size:28px">Kết quả chung cuộc</h2>${podiumHtml(st.top || [])}${mine ? `<p class="center" style="font-size:18px">Bạn đứng hạng <b>${Number(mine[3])}</b> với <b>${Number(mine[2])}</b> điểm.</p>` : ""}<div class="center" style="margin-top:24px"><button class="btn ghost" data-act="g-exit">Rời phòng</button></div>`);
+  return wrapIt(`<div class="wait"><span class="spinner"></span></div>`);
+}
+
+function renderQuiz() {
+  if (!App.ready) return `<section class="page"><div class="wrap"><h1>Quiz</h1><p class="intro"><span class="spinner"></span>Đang tải dữ liệu…</p></div></section>`;
+  const decks = App.decks.filter(d => d.cards.length >= 4);
+  const sel = App.quizDeck && deckById(App.quizDeck) ? App.quizDeck : decks[0]?.id;
+  const best = App.state.best || {};
+  const roomOk = !!Game.room;
+  const nick = lsGet("hsk6.nick", "");
+  return `<section class="page"><div class="wrap">
+    <h1>Quiz</h1>
+    <p class="intro">Câu hỏi được tạo từ bộ flashcard: nhìn chữ Hán chọn nghĩa, nhìn nghĩa chọn chữ Hán, hoặc chọn pinyin đúng. Trả lời càng nhanh càng được nhiều điểm, đúng liên tiếp được cộng thêm.</p>
+    <div class="create-grid" style="margin-top:28px">
+      <div class="create-item"><h3>Thiết lập ván chơi</h3>
+        ${decks.length ? `<label class="small muted" for="qz-deck">Bộ thẻ</label>
+        <select class="field" id="qz-deck">${decks.map(d => `<option value="${esc(d.id)}" ${d.id === sel ? "selected" : ""}>${esc(d.title)} (${d.cards.length} thẻ)</option>`).join("")}</select>
+        <div class="inline" style="margin-top:12px">
+          <label class="small muted" style="flex:1">Số câu<select class="field" id="qz-n"><option>10</option><option>15</option><option>20</option></select></label>
+          <label class="small muted" style="flex:1">Thời gian mỗi câu<select class="field" id="qz-t"><option value="10">10 giây</option><option value="20" selected>20 giây</option><option value="30">30 giây</option></select></label>
+        </div>
+        <div class="inline" style="margin-top:16px">
+          <button class="btn primary" data-act="solo">Chơi một mình</button>
+          <button class="btn ghost" data-act="host" ${roomOk ? "" : "disabled"}>Tạo phòng chơi cùng lớp</button>
+        </div>
+        ${roomOk ? "" : `<p class="small muted" style="margin-top:8px">${Game.roomChecked ? "Chơi nhiều người chưa dùng được ở chế độ xem này." : "Đang kiểm tra chế độ chơi nhiều người…"}</p>`}`
+        : `<p>Cần một bộ thẻ có ít nhất 4 thẻ. <a href="#flashcards" data-act="nav" data-href="flashcards">Tạo bộ thẻ</a></p>`}
+      </div>
+      <div class="create-item"><h3>Tham gia phòng</h3><p>Nhập mã 6 số người tổ chức đưa cho bạn.</p>
+        <input class="field" id="jn-pin" inputmode="numeric" maxlength="6" placeholder="Mã phòng" aria-label="Mã phòng" style="font-size:22px;letter-spacing:.1em;font-weight:700">
+        <input class="field" id="jn-name" maxlength="20" placeholder="Tên hiển thị" aria-label="Tên hiển thị" value="${esc(nick)}" style="margin-top:10px">
+        <div style="margin-top:12px"><button class="btn primary" data-act="join" ${roomOk ? "" : "disabled"}>Vào phòng</button></div>
+      </div>
+    </div>
+    ${Object.keys(best).length ? `<div class="panel"><h2>Kỷ lục chơi một mình</h2><div class="hist">${Object.entries(best).filter(([id]) => deckById(id)).map(([id, s]) => `<div class="hist-row" style="grid-template-columns:1fr auto"><b>${esc(deckById(id).title)}</b><span>${s} điểm</span></div>`).join("")}</div></div>` : ""}
+  </div></section>`;
+}
+
+/* ======================= Events ======================= */
+async function playCurrent() {
+  const s = App.session, r = REG[curUid()]; if (!r) return;
+  const limit = s.mode === "practice" ? Infinity : 1;
+  if ((s.plays[r.gkey] || 0) >= limit) return;
+  s.plays[r.gkey] = (s.plays[r.gkey] || 0) + 1; saveSession();
+  App.playingGroup = r.gkey; renderExam();
+  try { await Speech.play(audioLines(r)); }
+  catch (e) {
+    if (s.mode === "exam") s.plays[r.gkey] = Math.max(0, s.plays[r.gkey] - 1);
+    toast(e && e.code === "rate_limited" ? "Giọng đọc đang bận, thử lại sau vài giây." : "Không phát được đoạn nghe. Lời thoại sẽ hiện ra để bạn đọc thay.");
+    if (!Speech.canPlay() || (e && e.code === "no_voice")) Speech.tts = null;
+  }
+  if (App.playingGroup === r.gkey) App.playingGroup = null;
+  if (App.view === "exam" && App.session) renderExam();
+}
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act;
+  if (b.tagName === "A") e.preventDefault();
+  const s = App.session;
+  switch (act) {
+    case "nav": { App.view = "page"; const h = b.dataset.href; if (location.hash !== "#" + h) location.hash = h; else { App.page = PAGES.includes(h) ? h : "home"; render(); } window.scrollTo(0, 0); break; }
+    case "scroll": { const t = document.getElementById(b.dataset.target); if (t) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); break; }
+    case "mode": App.mode = b.dataset.mode; lsSet("hsk6.mode", App.mode); render(); break;
+    case "full": if (await confirmReplace()) startFull(b.dataset.test); break;
+    case "sec": if (await confirmReplace()) startFull(b.dataset.test, b.dataset.sec); break;
+    case "part": if (await confirmReplace()) startPart(b.dataset.part); break;
+    case "resume": {
+      const saved = lsGet("hsk6.session", null);
+      if (!saved || !saved.steps || saved.steps.some(st => st.items && st.items.some(u => !REG[u]))) { lsDel("hsk6.session"); toast("Không mở lại được bài này vì đề đã thay đổi."); render(); break; }
+      App.session = saved; App.view = "exam"; startTimer(); render(); window.scrollTo(0, 0); break;
+    }
+    case "discard": if (await ask("Bỏ bài đang làm dở? Câu trả lời sẽ không được lưu.", "Bỏ bài")) { lsDel("hsk6.session"); render(); } break;
+    case "exit": Speech.stop(); clearInterval(App.timer); saveSession(); App.session = null; App.view = "page"; App.page = "home"; App.playingGroup = null; if (location.hash !== "#home") location.hash = "home"; render(); toast("Đã lưu. Bạn có thể làm tiếp từ trang chủ."); break;
+    case "pick": pick(+b.dataset.i); break;
+    case "prev": go(-1); break;
+    case "next": go(1); break;
+    case "jump": jump(+b.dataset.n); break;
+    case "mark": toggleMark(); break;
+    case "end": finishStep(false); break;
+    case "play": playCurrent(); break;
+    case "stop": Speech.stop(); App.playingGroup = null; renderExam(); break;
+    case "start-write": s.writing.phase = "write"; s.writing.elapsed = 0; saveSession(); renderExam(); setTimeout(() => $("#gz-title")?.focus(), 50); break;
+    case "submit-writing": submitWriting(false); break;
+    case "rf": App.reviewFilter = b.dataset.f; render(); break;
+    case "regrade": { const a = App.attempts.find(x => x.id === App.resultId); if (a) gradeWriting(a); break; }
+    case "redo-wrong": { const a = App.attempts.find(x => x.id === App.resultId); if (a && await confirmReplace()) startUids(a.items.filter(i => !i.c).map(i => i.u), "Làm lại câu sai: " + a.title, "notebook"); break; }
+    case "open-result": App.view = "result"; App.resultId = b.dataset.id; App.reviewFilter = "all"; render(); window.scrollTo(0, 0); break;
+    case "nb-all": if (await confirmReplace()) startUids((App.state.wrong || []).map(w => w.u), "Sổ câu sai", "notebook"); break;
+    case "nb-part": if (await confirmReplace()) startUids((App.state.wrong || []).filter(w => REG[w.u]?.part === b.dataset.part).map(w => w.u), "Sổ câu sai: " + PARTS[b.dataset.part].name, "notebook"); break;
+    case "tpl": $("#json").value = JSON.stringify(IMPORT_TEMPLATE, null, 2); break;
+    case "copy-tpl": try { await navigator.clipboard.writeText(JSON.stringify(IMPORT_TEMPLATE, null, 2)); toast("Đã chép mẫu JSON."); } catch (err) { $("#json").value = JSON.stringify(IMPORT_TEMPLATE, null, 2); toast("Không chép được, mẫu đã được điền vào ô bên dưới."); } break;
+    case "import": {
+      const box = $("#import-errs"); const raw = $("#json").value.trim();
+      if (!raw) { box.innerHTML = `<div class="errs">Ô nội dung đang trống.</div>`; break; }
+      const t = parse(raw);
+      if (!t) { box.innerHTML = `<div class="errs">JSON chưa hợp lệ. Kiểm tra dấu phẩy, ngoặc và dấu nháy kép.</div>`; break; }
+      const errs = validateTest(t);
+      if (errs.length) { box.innerHTML = `<ul class="errs">${errs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`; break; }
+      t.id = "u-" + Date.now().toString(36); t.custom = true;
+      if (t.listening && !t.listening.time) t.listening.time = 1800;
+      if (t.reading && !t.reading.time) t.reading.time = 3000;
+      App.tests.push(t); buildRegistry(); await Store.saveTest(t);
+      toast(`Đã thêm “${t.title}”.`); render(); break;
+    }
+    case "study": startStudy(b.dataset.deck, b.dataset.rev === "1"); break;
+    case "toggle-sfx": SFX.toggle(); break;
+    case "flip": if (App.study && !App.study.flipped) { App.study.flipped = true; SFX.select(); render(); } else if (App.study && b.classList.contains("card3d")) { App.study.flipped = false; SFX.select(); render(); } break;
+    case "rate": rateCard(+b.dataset.r); break;
+    case "say": Speech.play([{ t: b.dataset.t }]).catch(() => toast("Thiết bị không đọc được tiếng Trung.")); break;
+    case "study-exit": { const d = App.study && deckById(App.study.deckId); clearTimeout(saveDeckTimer); if (d) Store.saveDeck(d); App.study = null; App.view = "page"; App.page = "flashcards"; if (location.hash !== "#flashcards") location.hash = "flashcards"; render(); break; }
+    case "deck-new": openDeckEditor(); break;
+    case "deck-edit": openDeckEditor(b.dataset.deck); break;
+    case "deck-save": saveDeckFromEditor(); break;
+    case "deck-cancel": App.view = "page"; App.page = "flashcards"; render(); break;
+    case "deck-del": { const d = deckById(b.dataset.deck); if (d && await ask(`Xoá bộ thẻ “${d.title}”? Tiến độ ôn của bộ này cũng mất.`, "Xoá bộ thẻ")) { App.decks = App.decks.filter(x => x.id !== d.id); await Store.deleteDeck(d.id); render(); } break; }
+    case "ai-test": { const t = testById($("#ai-test").value); if (t) aiMakeDeck(testText(t), "Từ vựng " + t.title, "test"); break; }
+    case "ai-wrong": aiMakeDeck(wrongText(), "Từ vựng từ câu sai " + new Date().toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" }), "wrong"); break;
+    case "ai-text": aiMakeDeck($("#ai-text").value, "Từ vựng từ đoạn văn " + b.dataset.date, "text"); break;
+    case "quiz-deck": App.quizDeck = b.dataset.deck; App.study = null; App.view = "page"; App.page = "quiz"; if (location.hash !== "#quiz") location.hash = "quiz"; render(); window.scrollTo(0, 0); break;
+    case "solo": { const q = quizSettings(); startSolo(q.deckId, q.n, q.dur); break; }
+    case "host": { const q = quizSettings(); b.disabled = true; await startHost(q.deckId, q.n, q.dur); break; }
+    case "join": b.disabled = true; await joinGame($("#jn-pin").value, $("#jn-name").value); if (App.view !== "game") b.disabled = false; break;
+    case "g-ans": { const g = App.game; if (!g) break; if (g.role === "solo") soloAnswer(+b.dataset.i); else if (g.role === "player") playerAnswer(+b.dataset.i); break; }
+    case "solo-next": soloNext(); break;
+    case "solo-again": { const g = App.game; startSolo(g.deckId, g.n, g.durS); break; }
+    case "solo-review": { const g = App.game, d = deckById(g.deckId); const ids = [...new Set(g.wrong)]; if (d) { ids.forEach(id => { d.srs[id] = { b: 0, d: Date.now() }; }); queueSaveDeck(d); } App.game = null; stopGameTimer(); startStudy(g.deckId, false, ids); break; }
+    case "h-start": hostStartQ(); break;
+    case "h-reveal": hostReveal(); break;
+    case "h-board": { const g = App.game; g.phase = g.qi < g.qs.length - 1 ? "board" : "end"; hostPublish(); render(); break; }
+    case "h-next": hostStartQ(); break;
+    case "h-again": hostAgain(); break;
+    case "g-exit": if (App.game && App.game.role === "host" && App.game.phase !== "end" && App.game.phase !== "lobby" && !(await ask("Đóng phòng khi ván chơi đang diễn ra?", "Đóng phòng"))) break; leaveGame(); break;
+    case "del-test": {
+      const t = testById(b.dataset.test);
+      if (t && await ask(`Xoá đề “${t.title}”? Lịch sử làm bài vẫn giữ, nhưng sẽ không xem lại được chi tiết câu hỏi.`, "Xoá đề")) {
+        App.tests = App.tests.filter(x => x.id !== t.id); buildRegistry(); await Store.deleteTest(t.id); render();
+      }
+      break;
+    }
+  }
+});
+async function confirmReplace() {
+  const saved = lsGet("hsk6.session", null);
+  if (!saved) return true;
+  const ok = await ask(`Bạn đang làm dở “${saved.title}”. Bắt đầu bài mới sẽ bỏ bài đó. Tiếp tục?`, "Bắt đầu bài mới");
+  if (ok) lsDel("hsk6.session");
+  return ok;
+}
+
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey || $(".modal-bg")) return;
+  if (App.view === "study" && App.study) {
+    if (e.key === " " || e.key === "Enter") { if (!App.study.flipped) { App.study.flipped = true; render(); } e.preventDefault(); }
+    else if (App.study.flipped && ["1", "2", "3", "4"].includes(e.key)) { rateCard(+e.key - 1); e.preventDefault(); }
+    return;
+  }
+  if (App.view === "game" && App.game) {
+    const m = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 }; const k = e.key.toLowerCase();
+    if (k in m) { if (App.game.role === "solo") soloAnswer(m[k]); else if (App.game.role === "player") playerAnswer(m[k]); e.preventDefault(); }
+    else if (k === "enter" && App.game.role === "solo" && App.game.phase === "reveal") { soloNext(); e.preventDefault(); }
+    return;
+  }
+  if (App.view !== "exam" || !App.session) return;
+  if (e.target.closest("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if ($(".modal-bg")) return;
+  const st = curStep(); if (st.key === "writing") return;
+  const k = e.key.toLowerCase();
+  const map = { "1": 0, "2": 1, "3": 2, "4": 3, "5": 4, a: 0, b: 1, c: 2, d: 3, e: 4 };
+  if (k in map) { pick(map[k]); e.preventDefault(); }
+  else if (k === "arrowright") { go(1); e.preventDefault(); }
+  else if (k === "arrowleft") { go(-1); e.preventDefault(); }
+  else if (k === "m") { toggleMark(); e.preventDefault(); }
+});
+window.addEventListener("hashchange", () => {
+  if (["exam", "study", "game"].includes(App.view)) return;
+  App.view = "page"; const h = location.hash.slice(1);
+  App.page = PAGES.includes(h) ? h : "home";
+  render(); window.scrollTo(0, 0);
+});
+window.addEventListener("resize", () => { if ($("#gz")) fitGrid(); });
+window.addEventListener("beforeunload", saveSession);
+
+/* ======================= Boot ======================= */
+(function boot() {
+  const h = location.hash.slice(1);
+  App.page = PAGES.includes(h) ? h : "home";
+  buildRegistry(); render();
+  Speech.init();
+  (async () => {
+    const c = window.claude;
+    try { Game.room = c && c.use ? await timeout(c.use("room"), 9000) : null; } catch (e) { Game.room = null; }
+    Game.roomChecked = true;
+    if (App.view === "page" && App.page === "quiz") render();
+  })();
+  Store.init().then(() => Store.load()).then(d => {
+    App.attempts = (d.attempts || []).sort((a, b) => b.at - a.at);
+    App.state = Object.assign({ wrong: [] }, d.state || {});
+    const custom = (d.tests || []).filter(t => t && t.id && !validateTest(t).length).map(t => Object.assign(t, { custom: true }));
+    App.tests = [TEST1, TEST2, TEST3, ...custom];
+    App.decks = (d.decks || []).filter(x => x && x.id && Array.isArray(x.cards)).map(x => Object.assign({ srs: {} }, x));
+    if (!App.decks.some(x => x.id === BUILTIN_DECK.id)) App.decks.unshift(JSON.parse(JSON.stringify(BUILTIN_DECK)));
+    else App.decks.find(x => x.id === BUILTIN_DECK.id).builtin = true;
+    buildRegistry(); App.ready = true;
+    if (App.view !== "exam") render();
+  });
+})();
+</script>
+</body>
+</html>
